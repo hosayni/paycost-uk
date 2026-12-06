@@ -23,8 +23,8 @@ relatedToolSlugs:
   - "pro-rata-salary-calculator"
   - "term-time-only-salary-calculator"
 relatedGuideSlugs:
+  - "term-time-only-pay-explained"
   - "statutory-sick-pay-rules"
-  - "national-minimum-wage"
 govUkSources:
   - label: "GOV.UK: Holiday entitlement — calculate leave entitlement"
     url: "https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement"

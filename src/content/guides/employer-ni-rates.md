@@ -23,8 +23,8 @@ relatedToolSlugs:
   - "employee-cost-calculator"
   - "overtime-pay-calculator"
 relatedGuideSlugs:
+  - "employment-allowance"
   - "cost-of-employing-someone-uk"
-  - "national-minimum-wage"
 govUkSources:
   - label: "HMRC: Rates and thresholds for employers 2026 to 2027"
     url: "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027"

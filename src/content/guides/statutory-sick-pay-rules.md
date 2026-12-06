@@ -23,8 +23,8 @@ relatedToolSlugs:
   - "bradford-factor-calculator"
   - "employee-cost-calculator"
 relatedGuideSlugs:
+  - "bradford-factor-thresholds"
   - "cost-of-employing-someone-uk"
-  - "uk-annual-leave-entitlement"
 govUkSources:
   - label: "GOV.UK: Statutory Sick Pay — manually calculate your employees' payments"
     url: "https://www.gov.uk/guidance/statutory-sick-pay-manually-calculate-your-employees-payments"

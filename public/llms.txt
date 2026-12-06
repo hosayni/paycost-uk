@@ -1,21 +1,16 @@
 # CalcGrid UK (https://calcgrid.me)
 > Pure-math, 100% client-side UK HR, Payroll & SME Tax Calculator Hub updated for the 2026/27 UK tax year (6 April 2026 – 5 April 2027) and confirmed April 2027 GOV.UK updates.
 
-## Core Hubs
+## Core Hubs (5 Silos + Guides Hub)
 - Homepage: https://calcgrid.me
 - HR & Absence Calculators: https://calcgrid.me/hr-calculators
 - Payroll & Employer Cost Calculators: https://calcgrid.me/payroll-calculators
 - SME Tax & VAT Calculators: https://calcgrid.me/sme-tax-calculators
 - Salary & Working Hours Calculators: https://calcgrid.me/salary-calculators
 - Contractor & Freelancer Calculators: https://calcgrid.me/contractor-calculators
+- UK Payroll, HR & Tax Guides Hub: https://calcgrid.me/guides
 
-## Trust & Reference Pages
-- Methodology & Official 2026/27 Rates: https://calcgrid.me/methodology
-- About CalcGrid UK: https://calcgrid.me/about
-- Privacy Policy (100% Client-Side / Zero Data): https://calcgrid.me/privacy
-- Disclaimer: https://calcgrid.me/disclaimer
-
-## Planned Vague-1 Calculators (Flat-Root Slugs)
+## Interactive 2026/27 UK Calculators (12 Flat-Root Tools)
 - Bradford Factor Calculator: https://calcgrid.me/bradford-factor-calculator
 - Pro-Rata Salary Calculator: https://calcgrid.me/pro-rata-salary-calculator
 - Term-Time Only Salary Calculator: https://calcgrid.me/term-time-only-salary-calculator
@@ -29,14 +24,32 @@
 - Corporation Tax Calculator: https://calcgrid.me/corporation-tax-calculator
 - UK VAT Calculator: https://calcgrid.me/vat-calculator-uk
 
+## Evergreen UK Payroll, HR & Tax Guides (10 Long-Form Articles)
+- National Minimum Wage & April 2027 Outlook: https://calcgrid.me/guides/national-minimum-wage
+- Employer NI Rates & Categories (2026/27): https://calcgrid.me/guides/employer-ni-rates
+- True Cost of Employing Someone in the UK: https://calcgrid.me/guides/cost-of-employing-someone-uk
+- Statutory Sick Pay (SSP) Day-1 Rules (2026/27): https://calcgrid.me/guides/statutory-sick-pay-rules
+- UK Statutory Annual Leave & 12.07% Accrual: https://calcgrid.me/guides/uk-annual-leave-entitlement
+- Employment Allowance (£10,500 Relief & Eligibility): https://calcgrid.me/guides/employment-allowance
+- Bradford Factor Score Chart & UK HR Thresholds: https://calcgrid.me/guides/bradford-factor-thresholds
+- Term-Time Only Pay Explained (Schools & NJC): https://calcgrid.me/guides/term-time-only-pay-explained
+- UK Statutory Redundancy Pay Rules (£751/wk Cap): https://calcgrid.me/guides/uk-redundancy-pay-rules
+- UK Corporation Tax (Marginal Relief) & VAT Thresholds: https://calcgrid.me/guides/corporation-tax-and-vat-uk
+
+## Trust & Reference Pages
+- Methodology & Official 2026/27 Rates: https://calcgrid.me/methodology
+- About CalcGrid UK: https://calcgrid.me/about
+- Privacy Policy (100% Client-Side / Zero Data): https://calcgrid.me/privacy
+- Disclaimer: https://calcgrid.me/disclaimer
+
 ## Verified 2026/27 & April 2027 UK Statutory Rates
-- Employer NI (Class 1 Secondary): 15% above £5,000/yr Secondary Threshold (£417/mo, £96/wk); 0% up to £50,270/yr for Cat M (Under 21), Cat H (Apprentice <25), Cat V (Veterans); 0% up to £25,000/yr for Freeport/Investment Zones (Cat F/N).
+- Employer NI (Class 1 Secondary, 1A & 1B): 15% above £5,000/yr Secondary Threshold (£417/mo, £96/wk); 0% up to £50,270/yr for Cat M (Under 21), Cat H (Apprentice <25), Cat V (Veterans); 0% up to £25,000/yr for Freeport/Investment Zones (Cat F/N).
 - Employment Allowance: £10,500/yr max (previous £100,000 Class 1 NI cap removed).
 - National Living & Minimum Wage (1 April 2026): £12.71/hr (21+), £10.85/hr (18–20), £8.00/hr (Under 18 & Apprentice), £11.10/day accommodation offset.
-- Confirmed 1 April 2027 NMW/NLW (+3.9%): £13.21/hr (21+), £11.27/hr (18–20), £8.31/hr (Under 18 & Apprentice), £11.53/day accommodation offset.
+- Confirmed 1 April 2027 NMW/NLW (+3.9%, announced 28 Oct 2026): £13.21/hr (21+), £11.27/hr (18–20), £8.31/hr (Under 18 & Apprentice), £11.53/day accommodation offset.
 - Statutory Sick Pay (SSP 2026/27, Day-1 reform): Payable from Day 1 (0 waiting days), LEL removed, lower of £123.25/wk or 80% of Average Weekly Earnings (AWE).
-- Statutory Redundancy Pay (from 6 April 2026, GB): £751/wk pay cap, max 20 full years, min 2 years service, age multipliers 0.5 (<22), 1.0 (22–40), 1.5 (41+), max £22,530.
-- Workplace Pension Auto-Enrolment: £10,000/yr trigger, £6,240–£50,270 qualifying earnings band, 3% minimum employer contribution.
+- Statutory Redundancy Pay (from 6 April 2026, GB): £751/wk pay cap, max 20 full years, min 2 years service, age multipliers 0.5 (<22), 1.0 (22–40), 1.5 (41+), max £22,530, tax-free up to £30,000.
+- Workplace Pension Auto-Enrolment: £10,000/yr trigger, £6,240–£50,270 qualifying earnings band, 3% minimum employer contribution (8% total).
 - Statutory Holiday Entitlement: 5.6 weeks/yr (capped at 28 days for 5+ days/wk), 12.07% accrual for irregular-hours & part-year workers.
 - Corporation Tax (FY 2026/27): 19% Small Profits (<= £50,000), 25% Main Rate (>= £250,000), Marginal Relief fraction 3/200 (26.5% effective marginal rate).
 - UK VAT: 20% Standard, 5% Reduced, 0% Zero; £90,000 registration threshold (£88,000 deregistration).
