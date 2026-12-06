@@ -1,0 +1,209 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs, { type BreadcrumbItem } from '../components/layout/Breadcrumbs.astro';
+import DisclaimerBanner from '../components/layout/DisclaimerBanner.astro';
+import JsonLdSchema, { type FaqSchemaItem } from '../components/layout/JsonLdSchema.astro';
+import RelatedTools from '../components/layout/RelatedTools.astro';
+import { LAST_VERIFIED_LABEL, SITE_NAME, TAX_YEAR } from '../data/siteConfig';
+import { getSiloBySlug, TOOLS, type ToolDefinition } from '../data/toolsRegistry';
+
+interface RateRow {
+  label: string;
+  value: string;
+  note: string;
+}
+
+interface Props {
+  tool: ToolDefinition;
+  metaTitle?: string;
+  metaDescription?: string;
+  h1?: string;
+  answerFirstSummary: string;
+  formulaText: string;
+  ratesTable: RateRow[];
+  workedExampleTitle: string;
+  workedExampleSteps: string[];
+  faqs: FaqSchemaItem[];
+  guideAvailable?: boolean;
+}
+
+const {
+  tool,
+  metaTitle = `${tool.title} (${TAX_YEAR}) | ${SITE_NAME}`,
+  metaDescription = tool.description,
+  h1 = tool.title,
+  answerFirstSummary,
+  formulaText,
+  ratesTable,
+  workedExampleTitle,
+  workedExampleSteps,
+  faqs,
+  guideAvailable = false,
+} = Astro.props;
+
+const silo = getSiloBySlug(tool.silo);
+const pathname = `/${tool.slug}`;
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Home', href: '/' },
+  { label: silo.shortLabel, href: `/${silo.slug}` },
+  { label: tool.shortTitle },
+];
+const relatedTools = TOOLS.filter((t) => tool.relatedSlugs.includes(t.slug));
+---
+
+<BaseLayout title={metaTitle} description={metaDescription} pathname={pathname}>
+  <JsonLdSchema
+    slot="head"
+    type="tool"
+    title={h1}
+    description={metaDescription}
+    pathname={pathname}
+    breadcrumbs={breadcrumbs}
+    faqs={faqs}
+  />
+
+  <Breadcrumbs items={breadcrumbs} />
+
+  <header class="mb-6 space-y-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="rounded-full border border-[var(--color-emerald-border)] bg-[var(--color-emerald-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-emerald-brand)]">
+        {TAX_YEAR} Tax Year
+      </span>
+      <span class="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-xs font-medium text-[var(--color-ink-secondary)]">
+        {tool.statBadge}
+      </span>
+    </div>
+    <h1 class="font-display text-2xl font-extrabold tracking-tight text-[var(--color-ink)] sm:text-3xl lg:text-4xl">
+      {h1}
+    </h1>
+    <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[var(--color-ink-muted)] sm:text-sm">
+      <span>Official {TAX_YEAR} HMRC / GOV.UK Rates</span>
+      <span aria-hidden="true">&middot;</span>
+      <span>100% Free, No Signup</span>
+      <span aria-hidden="true">&middot;</span>
+      <span>Instant Client-Side Results</span>
+      <span aria-hidden="true">&middot;</span>
+      <span>Verified {LAST_VERIFIED_LABEL}</span>
+    </p>
+  </header>
+
+  <!-- Interactive React Island Slot -->
+  <div class="mb-6">
+    <slot />
+  </div>
+
+  <div class="mb-10">
+    <DisclaimerBanner />
+  </div>
+
+  <!-- Pure Static GEO / SEO Reference Sections (0 KB Client JS) -->
+  <div class="space-y-10">
+    <section class="rounded-2xl border border-[var(--color-emerald-border)] bg-[var(--color-emerald-soft)]/60 p-5 sm:p-6">
+      <h2 class="font-display text-base font-bold text-[var(--color-ink)]">
+        Quick Answer: {TAX_YEAR} UK Rules
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-secondary)] sm:text-base">
+        {answerFirstSummary}
+      </p>
+    </section>
+
+    <section class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6 lg:col-span-7">
+        <h2 class="font-display text-lg font-bold text-[var(--color-ink)]">
+          Formula &amp; Official {TAX_YEAR} UK Rates
+        </h2>
+        <p class="mt-2 rounded-xl bg-[var(--color-surface-subtle)] p-3 font-mono text-xs text-[var(--color-ink)] sm:text-sm">
+          {formulaText}
+        </p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-[var(--color-border)] text-xs uppercase tracking-wide text-[var(--color-ink-muted)]">
+                <th class="py-2 pr-4 font-semibold">Metric</th>
+                <th class="py-2 pr-4 font-semibold">Rate / Limit</th>
+                <th class="py-2 font-semibold">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ratesTable.map((row) => (
+                <tr class="border-b border-[var(--color-border)] last:border-b-0">
+                  <td class="py-2.5 pr-4 font-medium text-[var(--color-ink)]">{row.label}</td>
+                  <td class="tabular-nums py-2.5 pr-4 font-semibold text-[var(--color-emerald-brand)] sm:whitespace-nowrap">
+                    {row.value}
+                  </td>
+                  <td class="py-2.5 text-xs text-[var(--color-ink-secondary)]">{row.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6 lg:col-span-5">
+        <h2 class="font-display text-lg font-bold text-[var(--color-ink)]">
+          {workedExampleTitle}
+        </h2>
+        <ol class="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+          {workedExampleSteps.map((step, i) => (
+            <li class="flex gap-2.5">
+              <span class="tabular-nums flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--color-surface-subtle)] text-xs font-bold text-[var(--color-ink)]">
+                {i + 1}
+              </span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    {faqs.length > 0 && (
+      <section class="space-y-4">
+        <h2 class="font-display text-lg font-bold text-[var(--color-ink)]">
+          Frequently Asked Questions
+        </h2>
+        <div class="space-y-2.5">
+          {faqs.map((faq) => (
+            <details class="group rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold text-[var(--color-ink)] sm:text-base">
+                <span>{faq.question}</span>
+                <span class="text-[var(--color-ink-muted)] transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <RelatedTools tools={relatedTools} />
+
+    <section class="no-print flex flex-col justify-between gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:flex-row sm:items-center sm:p-6">
+      <div class="space-y-1">
+        <div class="text-xs font-semibold uppercase tracking-wide text-[var(--color-ink-muted)]">
+          Official Source &amp; Deep Dive
+        </div>
+        <p class="text-sm text-[var(--color-ink-secondary)]">
+          Primary statutory reference:{' '}
+          <a
+            href={tool.govUkSource.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-[var(--color-emerald-brand)] underline underline-offset-2"
+          >
+            {tool.govUkSource.label}
+          </a>
+        </p>
+      </div>
+      {guideAvailable && (
+        <a
+          href={`/guides/${tool.pairedGuideSlug}`}
+          class="inline-flex shrink-0 items-center justify-center rounded-xl bg-[var(--color-ink)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-emerald-brand)]"
+        >
+          Read: {tool.pairedGuideTitle} &rarr;
+        </a>
+      )}
+    </section>
+  </div>
+</BaseLayout>

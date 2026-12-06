@@ -1,0 +1,8 @@
+---
+import SiloHubLayout from '../layouts/SiloHubLayout.astro';
+import { getSiloBySlug } from '../data/toolsRegistry';
+
+const silo = getSiloBySlug('payroll-calculators');
+---
+
+<SiloHubLayout silo={silo} />

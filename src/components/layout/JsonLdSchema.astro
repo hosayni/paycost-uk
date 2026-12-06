@@ -1,0 +1,124 @@
+---
+import { buildCanonical, SITE_NAME, SITE_URL } from '../../data/siteConfig';
+import type { BreadcrumbItem } from './Breadcrumbs.astro';
+
+export interface FaqSchemaItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  type: 'website' | 'tool' | 'hub' | 'guide' | 'page';
+  title: string;
+  description: string;
+  pathname: string;
+  breadcrumbs?: BreadcrumbItem[];
+  faqs?: FaqSchemaItem[];
+  datePublished?: string;
+  dateModified?: string;
+}
+
+const {
+  type,
+  title,
+  description,
+  pathname,
+  breadcrumbs = [],
+  faqs = [],
+  datePublished,
+  dateModified,
+} = Astro.props;
+
+const canonicalUrl = buildCanonical(pathname);
+const graphs: Record<string, unknown>[] = [];
+
+if (type === 'website') {
+  graphs.push({
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    url: SITE_URL,
+    description,
+    inLanguage: 'en-GB',
+  });
+}
+
+if (type === 'tool') {
+  graphs.push({
+    '@type': 'WebApplication',
+    name: title,
+    url: canonicalUrl,
+    description,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any',
+    inLanguage: 'en-GB',
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'GBP',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+  });
+}
+
+if (type === 'guide') {
+  graphs.push({
+    '@type': 'Article',
+    headline: title,
+    description,
+    mainEntityOfPage: canonicalUrl,
+    inLanguage: 'en-GB',
+    datePublished: datePublished ?? '2026-12-06',
+    dateModified: dateModified ?? datePublished ?? '2026-12-06',
+    author: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+  });
+}
+
+if (breadcrumbs.length > 0) {
+  graphs.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: crumb.label,
+      item: crumb.href ? buildCanonical(crumb.href) : canonicalUrl,
+    })),
+  });
+}
+
+if (faqs.length > 0) {
+  graphs.push({
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  });
+}
+
+const payload = {
+  '@context': 'https://schema.org',
+  '@graph': graphs,
+};
+---
+
+{graphs.length > 0 && (
+  <script type="application/ld+json" set:html={JSON.stringify(payload)} />
+)}

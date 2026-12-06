@@ -1,0 +1,100 @@
+---
+import { SITE_NAME, TAX_YEAR } from '../../data/siteConfig';
+import { SILOS } from '../../data/toolsRegistry';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+---
+
+<header class="no-print sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-surface)]/95 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href="/" class="flex items-center gap-2.5 text-[var(--color-ink)] no-underline">
+      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-ink)] text-base font-bold text-white shadow-xs">
+        £
+      </span>
+      <span class="flex flex-col">
+        <span class="font-display text-base font-bold leading-tight tracking-tight text-[var(--color-ink)]">
+          {SITE_NAME}
+        </span>
+        <span class="text-[11px] font-medium text-[var(--color-emerald-brand)]">
+          {TAX_YEAR} UK Rates
+        </span>
+      </span>
+    </a>
+
+    <!-- Desktop Nav (0 KB JS) -->
+    <nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
+      {SILOS.map((silo) => {
+        const href = `/${silo.slug}`;
+        const active = currentPath === href;
+        return (
+          <a
+            href={href}
+            class={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+              active
+                ? 'bg-[var(--color-emerald-soft)] text-[var(--color-emerald-brand)]'
+                : 'text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)]'
+            }`}
+          >
+            {silo.shortLabel}
+          </a>
+        );
+      })}
+      <a
+        href="/methodology"
+        class={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+          currentPath === '/methodology'
+            ? 'bg-[var(--color-emerald-soft)] text-[var(--color-emerald-brand)]'
+            : 'text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)]'
+        }`}
+      >
+        Rates &amp; Sources
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <span class="hidden rounded-full border border-[var(--color-emerald-border)] bg-[var(--color-emerald-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--color-emerald-brand)] sm:inline-flex">
+        {TAX_YEAR} Tax Year
+      </span>
+
+      <!-- Pure HTML Mobile Menu (0 KB JS) -->
+      <details class="relative lg:hidden">
+        <summary class="flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3 py-1.5 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)]">
+          <span>Menu</span>
+          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd" />
+          </svg>
+        </summary>
+        <div class="absolute right-0 mt-2 w-64 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-2 shadow-lg">
+          <div class="px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--color-ink-muted)]">
+            Calculator Hubs
+          </div>
+          {SILOS.map((silo) => (
+            <a
+              href={`/${silo.slug}`}
+              class="block rounded-xl px-3 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)]"
+            >
+              {silo.title}
+            </a>
+          ))}
+          <div class="my-1.5 border-t border-[var(--color-border)]" />
+          <a
+            href="/methodology"
+            class="block rounded-xl px-3 py-2 text-sm font-medium text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-subtle)]"
+          >
+            Rates &amp; Methodology
+          </a>
+          <a
+            href="/about"
+            class="block rounded-xl px-3 py-2 text-sm font-medium text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-subtle)]"
+          >
+            About {SITE_NAME}
+          </a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

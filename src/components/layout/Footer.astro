@@ -1,0 +1,77 @@
+---
+import { LAST_VERIFIED_LABEL, SITE_NAME, TAX_YEAR, TAX_YEAR_RANGE } from '../../data/siteConfig';
+import { SILOS } from '../../data/toolsRegistry';
+---
+
+<footer class="no-print mt-16 border-t border-[var(--color-border)] bg-[var(--color-surface)]">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
+      <div class="space-y-3 md:col-span-5">
+        <a href="/" class="inline-flex items-center gap-2.5 text-[var(--color-ink)] no-underline">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-ink)] text-sm font-bold text-white">
+            £
+          </span>
+          <span class="font-display text-base font-bold">{SITE_NAME}</span>
+        </a>
+        <p class="max-w-sm text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+          100% client-side UK HR, payroll, salary, and SME tax calculators updated for the{' '}
+          <strong class="font-semibold text-[var(--color-ink)]">{TAX_YEAR} UK tax year</strong> ({TAX_YEAR_RANGE}).
+        </p>
+        <p class="text-xs text-[var(--color-ink-muted)]">
+          Zero accounts · Zero cookies · No personal data stored or transmitted. Verified {LAST_VERIFIED_LABEL}.
+        </p>
+      </div>
+
+      <div class="space-y-2.5 md:col-span-4">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--color-ink-muted)]">
+          Calculator Hubs
+        </h2>
+        <ul class="space-y-2 text-sm">
+          {SILOS.map((silo) => (
+            <li>
+              <a
+                href={`/${silo.slug}`}
+                class="text-[var(--color-ink-secondary)] transition-colors hover:text-[var(--color-emerald-brand)]"
+              >
+                {silo.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="space-y-2.5 md:col-span-3">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--color-ink-muted)]">
+          Trust &amp; Governance
+        </h2>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href="/methodology" class="text-[var(--color-ink-secondary)] transition-colors hover:text-[var(--color-emerald-brand)]">
+              2026/27 Rates &amp; Methodology
+            </a>
+          </li>
+          <li>
+            <a href="/about" class="text-[var(--color-ink-secondary)] transition-colors hover:text-[var(--color-emerald-brand)]">
+              About {SITE_NAME}
+            </a>
+          </li>
+          <li>
+            <a href="/privacy" class="text-[var(--color-ink-secondary)] transition-colors hover:text-[var(--color-emerald-brand)]">
+              Privacy Policy
+            </a>
+          </li>
+          <li>
+            <a href="/disclaimer" class="text-[var(--color-ink-secondary)] transition-colors hover:text-[var(--color-emerald-brand)]">
+              Disclaimer &amp; Scope
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start justify-between gap-3 border-t border-[var(--color-border)] pt-6 text-xs text-[var(--color-ink-muted)] sm:flex-row sm:items-center">
+      <p>&copy; {new Date().getFullYear()} {SITE_NAME}. Pure-math UK estimation tools.</p>
+      <p>Rates verified against GOV.UK, HMRC &amp; The Pensions Regulator.</p>
+    </div>
+  </div>
+</footer>

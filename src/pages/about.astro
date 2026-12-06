@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import JsonLdSchema from '../components/layout/JsonLdSchema.astro';
+import { LAST_VERIFIED_LABEL, SITE_NAME, TAX_YEAR } from '../data/siteConfig';
+
+const title = `About ${SITE_NAME} — Fast, Transparent UK Payroll & HR Calculators`;
+const description = `Learn how ${SITE_NAME} builds verified, 100% client-side ${TAX_YEAR} UK HR, payroll, salary, and SME tax calculators.`;
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'About' },
+];
+---
+
+<BaseLayout title={title} description={description} pathname="/about">
+  <JsonLdSchema
+    slot="head"
+    type="page"
+    title={title}
+    description={description}
+    pathname="/about"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <Breadcrumbs items={breadcrumbs} />
+
+  <article class="mx-auto max-w-3xl space-y-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8">
+    <header class="space-y-2 border-b border-[var(--color-border)] pb-5">
+      <span class="rounded-full border border-[var(--color-emerald-border)] bg-[var(--color-emerald-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-emerald-brand)]">
+        Built for UK Employers, HR &amp; SMEs
+      </span>
+      <h1 class="font-display text-2xl font-extrabold text-[var(--color-ink)] sm:text-3xl">
+        About {SITE_NAME}
+      </h1>
+      <p class="text-xs text-[var(--color-ink-muted)]">Rates audited {LAST_VERIFIED_LABEL}</p>
+    </header>
+
+    <section class="space-y-3 text-sm leading-relaxed text-[var(--color-ink-secondary)] sm:text-base">
+      <h2 class="font-display text-lg font-bold text-[var(--color-ink)]">Why We Built {SITE_NAME}</h2>
+      <p>
+        Most UK payroll and HR calculators online suffer from outdated tax-year tables, cluttered ads, or clunky &ldquo;submit&rdquo; forms that hide how a number was actually derived.
+      </p>
+      <p>
+        <strong>{SITE_NAME}</strong> was designed as a clean, instant UK financial ledger: realistic pre-filled defaults, transparent step-by-step workings, zero signup friction, and pure TypeScript math engines anchored to official {TAX_YEAR} GOV.UK, HMRC, and Pensions Regulator rates.
+      </p>
+    </section>
+
+    <section class="space-y-3 text-sm leading-relaxed text-[var(--color-ink-secondary)] sm:text-base">
+      <h2 class="font-display text-lg font-bold text-[var(--color-ink)]">Design Principles</h2>
+      <ul class="list-disc space-y-2 pl-5">
+        <li><strong>Single Source of Truth:</strong> All statutory limits live in one audited rates module so updates (such as the April 2026 SSP reform or confirmed April 2027 National Living Wage) propagate uniformly.</li>
+        <li><strong>Privacy by Architecture:</strong> Zero server storage, zero logins, and zero tracking cookies — all calculations stay in browser memory.</li>
+        <li><strong>Speed &amp; Accessibility:</strong> Static HTML delivery with minimal hydrated calculator widgets, tabular numerals, and clean print-ready ledgers.</li>
+      </ul>
+    </section>
+
+    <div class="flex flex-wrap gap-3 border-t border-[var(--color-border)] pt-5">
+      <a
+        href="/methodology"
+        class="rounded-xl bg-[var(--color-emerald-brand)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-emerald-brand-hover)]"
+      >
+        View {TAX_YEAR} Rates &amp; Methodology &rarr;
+      </a>
+      <a
+        href="/"
+        class="rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface-subtle)] px-4 py-2.5 text-sm font-semibold text-[var(--color-ink)] transition-colors hover:border-[var(--color-emerald-brand)]"
+      >
+        Explore All Calculators
+      </a>
+    </div>
+  </article>
+</BaseLayout>

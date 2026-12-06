@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
+import JsonLdSchema from '../components/layout/JsonLdSchema.astro';
+import { LAST_VERIFIED_LABEL, SITE_NAME } from '../data/siteConfig';
+
+const title = `Privacy Policy — 100% Client-Side | ${SITE_NAME}`;
+const description = `${SITE_NAME} runs 100% client-side in your browser with zero accounts, zero tracking cookies, and zero personal or salary data stored.`;
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Privacy Policy' },
+];
+---
+
+<BaseLayout title={title} description={description} pathname="/privacy">
+  <JsonLdSchema
+    slot="head"
+    type="page"
+    title={title}
+    description={description}
+    pathname="/privacy"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <Breadcrumbs items={breadcrumbs} />
+
+  <article class="mx-auto max-w-3xl space-y-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8">
+    <header class="space-y-2 border-b border-[var(--color-border)] pb-5">
+      <span class="rounded-full border border-[var(--color-emerald-border)] bg-[var(--color-emerald-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-emerald-brand)]">
+        100% Client-Side · Zero Data Stored
+      </span>
+      <h1 class="font-display text-2xl font-extrabold text-[var(--color-ink)] sm:text-3xl">
+        Privacy Policy
+      </h1>
+      <p class="text-xs text-[var(--color-ink-muted)]">Last verified: {LAST_VERIFIED_LABEL}</p>
+    </header>
+
+    <section class="space-y-3 text-sm leading-relaxed text-[var(--color-ink-secondary)] sm:text-base">
+      <h2 class="font-display text-lg font-bold text-[var(--color-ink)]">1. Calculations Never Leave Your Browser</h2>
+      <p>
+        Every calculator on <strong>{SITE_NAME}</strong> executes 100% locally inside your web browser using client-side JavaScript/TypeScript. Any salaries, hourly rates, sickness absence figures, redundancy details, or company profits you enter are never transmitted to our servers, saved in a database, or shared with third parties.
+      </p>
+    </section>
+
+    <section class="space-y-3 text-sm leading-relaxed text-[var(--color-ink-secondary)] sm:text-base">
+      <h2 class="font-display text-lg font-bold text-[var(--color-ink)]">2. No User Accounts &amp; No Tracking Cookies</h2>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>We do not require registration, logins, or email addresses.</li>
+        <li>We do not set advertising, behavioural profiling, or cross-site tracking cookies.</li>
+        <li>Shareable calculator links encode only the non-personal numeric parameters you choose to put into the URL query string inside your own browser.</li>
+      </ul>
+    </section>
+
+    <section class="space-y-3 text-sm leading-relaxed text-[var(--color-ink-secondary)] sm:text-base">
+      <h2 class="font-display text-lg font-bold text-[var(--color-ink)]">3. Static Hosting &amp; Standard Access Logs</h2>
+      <p>
+        {SITE_NAME} is served as static HTML/CSS/JS files. Standard web server / CDN edge infrastructure may process transient network metadata (such as IP address and requested path) solely to deliver pages securely and protect against abuse.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

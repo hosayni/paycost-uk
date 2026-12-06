@@ -1,0 +1,351 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DisclaimerBanner from '../components/layout/DisclaimerBanner.astro';
+import JsonLdSchema from '../components/layout/JsonLdSchema.astro';
+import {
+  LAST_VERIFIED_LABEL,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  TAX_YEAR,
+  TAX_YEAR_RANGE,
+} from '../data/siteConfig';
+import { SILOS, TOOLS } from '../data/toolsRegistry';
+import { UK_RATES_2026 } from '../data/ukRates2026';
+
+const pageTitle = `${SITE_NAME} — UK HR, Payroll & SME Tax Calculators (${TAX_YEAR})`;
+---
+
+<BaseLayout title={pageTitle} description={SITE_DESCRIPTION} pathname="/">
+  <JsonLdSchema
+    slot="head"
+    type="website"
+    title={pageTitle}
+    description={SITE_DESCRIPTION}
+    pathname="/"
+  />
+
+  <!-- Hero: UK Payroll & HR Command Centre -->
+  <section class="mb-10 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-xs sm:p-8 lg:p-10">
+    <div class="max-w-3xl space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-full border border-[var(--color-emerald-border)] bg-[var(--color-emerald-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-emerald-brand)]">
+          {TAX_YEAR} Tax Year &middot; Verified against GOV.UK ({LAST_VERIFIED_LABEL})
+        </span>
+        <span class="rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-3 py-1 text-xs font-medium text-[var(--color-ink-secondary)]">
+          {TAX_YEAR_RANGE}
+        </span>
+      </div>
+
+      <h1 class="font-display text-3xl font-extrabold tracking-tight text-[var(--color-ink)] sm:text-4xl lg:text-5xl">
+        UK HR, Payroll &amp; SME Tax Calculators
+      </h1>
+
+      <p class="text-base leading-relaxed text-[var(--color-ink-secondary)] sm:text-lg">
+        Fast, 100% client-side calculators built for British employers, HR teams, finance leads, and contractors — pre-loaded with{' '}
+        <strong class="font-semibold text-[var(--color-ink)]">15% Employer NI</strong>,{' '}
+        <strong class="font-semibold text-[var(--color-ink)]">Day-1 SSP (£123.25/wk)</strong>,{' '}
+        <strong class="font-semibold text-[var(--color-ink)]">£12.71 NLW</strong>, and{' '}
+        <strong class="font-semibold text-[var(--color-ink)]">£751/wk Redundancy</strong> rules.
+      </p>
+
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[var(--color-ink-muted)] sm:text-sm">
+        <span>Official {TAX_YEAR} HMRC Rates</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>100% Free, No Signup</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>Zero Data Stored</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>Instant Live Results</span>
+      </p>
+
+      <!-- 5 Silo Quick-Jump Pills -->
+      <div class="pt-2">
+        <div class="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-ink-muted)]">
+          Browse by Category Hub
+        </div>
+        <div class="flex flex-wrap gap-2">
+          {SILOS.map((silo) => (
+            <a
+              href={`/${silo.slug}`}
+              class="inline-flex items-center gap-2 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface-subtle)] px-3.5 py-2 text-xs font-semibold text-[var(--color-ink)] transition-colors hover:border-[var(--color-emerald-brand)] hover:bg-[var(--color-emerald-soft)] hover:text-[var(--color-emerald-brand)] sm:text-sm"
+            >
+              <span>{silo.title}</span>
+              <span class="text-[11px] font-medium text-[var(--color-ink-muted)]">&rarr;</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key 2026/27 & April 2027 UK Payroll Changes Strip -->
+  <section aria-labelledby="changes-heading" class="mb-12 space-y-4">
+    <div class="flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <h2 id="changes-heading" class="font-display text-xl font-bold text-[var(--color-ink)]">
+          Key {TAX_YEAR} &amp; Confirmed April 2027 UK Changes
+        </h2>
+        <p class="text-sm text-[var(--color-ink-secondary)]">
+          Statutory rates embedded across every {SITE_NAME} math engine.
+        </p>
+      </div>
+      <a
+        href="/methodology"
+        class="text-sm font-semibold text-[var(--color-emerald-brand)] hover:underline"
+      >
+        Inspect full 2026/27 rate ledger &rarr;
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+        <div class="text-xs font-semibold uppercase tracking-wide text-[var(--color-emerald-brand)]">
+          Employer NI &amp; Allowance
+        </div>
+        <div class="tabular-nums mt-1.5 font-display text-xl font-extrabold text-[var(--color-ink)]">
+          15% &gt; £5,000
+        </div>
+        <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-ink-secondary)]">
+          Secondary Threshold £5,000/yr (£417/mo). Employment Allowance up to £10,500/yr with prior £100k cap removed.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+        <div class="text-xs font-semibold uppercase tracking-wide text-[var(--color-info-brand)]">
+          SSP April 2026 Reform
+        </div>
+        <div class="tabular-nums mt-1.5 font-display text-xl font-extrabold text-[var(--color-ink)]">
+          £123.25/wk &middot; <span class="whitespace-nowrap">Day 1</span>
+        </div>
+        <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-ink-secondary)]">
+          3 waiting days &amp; LEL removed. Paid from Day 1 at the lower of £123.25/wk or 80% of Average Weekly Earnings.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+        <div class="text-xs font-semibold uppercase tracking-wide text-[var(--color-emerald-brand)]">
+          NLW 2026 → April 2027
+        </div>
+        <div class="tabular-nums mt-1.5 font-display text-xl font-extrabold text-[var(--color-ink)]">
+          £{UK_RATES_2026.minimumWage.current2026.nlw21Plus.toFixed(2)} &rarr; £{UK_RATES_2026.minimumWage.confirmed2027.nlw21Plus.toFixed(2)}
+        </div>
+        <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-ink-secondary)]">
+          21+ NLW is £12.71/hr from April 2026; confirmed +3.9% rise to £13.21/hr takes effect 1 April 2027.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+        <div class="text-xs font-semibold uppercase tracking-wide text-[var(--color-amber-brand)]">
+          Redundancy Cap (GB)
+        </div>
+        <div class="tabular-nums mt-1.5 font-display text-xl font-extrabold text-[var(--color-ink)]">
+          £{UK_RATES_2026.redundancy.weeklyPayCap}/wk Cap
+        </div>
+        <p class="mt-1.5 text-xs leading-relaxed text-[var(--color-ink-secondary)]">
+          Effective 6 April 2026 across max 20 full years (max statutory payout £22,530; generally tax-free up to £30,000).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12-Tool Bento Grid + Tiny Accessible Filter -->
+  <section aria-labelledby="tools-heading" class="mb-12 space-y-5">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <h2 id="tools-heading" class="font-display text-xl font-bold text-[var(--color-ink)]">
+          All 12 UK Calculators
+        </h2>
+        <p class="text-sm text-[var(--color-ink-secondary)]">
+          Pure TypeScript {TAX_YEAR} math engines verified against GOV.UK test cases; interactive pages roll out in Steps 2–3.
+        </p>
+      </div>
+
+      <div class="w-full sm:w-72">
+        <label for="tool-search" class="sr-only">Filter calculators</label>
+        <input
+          id="tool-search"
+          type="search"
+          placeholder="Filter (e.g. NI, SSP, VAT)..."
+          class="w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 py-2 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)] focus:border-[var(--color-emerald-brand)]"
+        />
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter calculators by category">
+      <button
+        type="button"
+        data-silo-filter="all"
+        aria-pressed="true"
+        class="silo-filter-btn cursor-pointer rounded-full border border-[var(--color-emerald-brand)] bg-[var(--color-emerald-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--color-emerald-brand)] transition-colors"
+      >
+        All 12 Tools
+      </button>
+      {SILOS.map((silo) => (
+        <button
+          type="button"
+          data-silo-filter={silo.slug}
+          aria-pressed="false"
+          class="silo-filter-btn cursor-pointer rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-secondary)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)]"
+        >
+          {silo.shortLabel}
+        </button>
+      ))}
+    </div>
+
+    <div id="tools-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {TOOLS.map((tool) => {
+        const siloList = [tool.silo, ...(tool.secondarySilos ?? [])].join(',');
+        const searchIndex = `${tool.title} ${tool.description} ${tool.keywords.join(' ')}`.toLowerCase();
+        return tool.status === 'live' ? (
+          <a
+            href={`/${tool.slug}`}
+            data-silos={siloList}
+            data-search={searchIndex}
+            class="tool-card group flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 transition-all hover:border-[var(--color-emerald-brand)] hover:shadow-sm"
+          >
+            <div>
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span class="tabular-nums rounded-full bg-[var(--color-emerald-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-emerald-brand)]">
+                  {tool.statBadge}
+                </span>
+                <span class="text-xs font-medium text-[var(--color-ink-muted)] group-hover:text-[var(--color-emerald-brand)]">
+                  Open &rarr;
+                </span>
+              </div>
+              <h3 class="font-display text-base font-bold text-[var(--color-ink)] group-hover:text-[var(--color-emerald-brand)]">
+                {tool.title}
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+                {tool.description}
+              </p>
+            </div>
+          </a>
+        ) : (
+          <article
+            data-silos={siloList}
+            data-search={searchIndex}
+            class="tool-card flex flex-col justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
+          >
+            <div>
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span class="tabular-nums rounded-full bg-[var(--color-emerald-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-emerald-brand)]">
+                  {tool.statBadge}
+                </span>
+                <span class="rounded-full bg-[var(--color-surface-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--color-ink-muted)]">
+                  Launching next
+                </span>
+              </div>
+              <h3 class="font-display text-base font-bold text-[var(--color-ink)]">
+                {tool.title}
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+                {tool.description}
+              </p>
+            </div>
+            <div class="mt-4 border-t border-[var(--color-border)] pt-3 text-xs text-[var(--color-ink-muted)]">
+              Hub:{' '}
+              <a
+                href={`/${tool.silo}`}
+                class="font-semibold text-[var(--color-ink-secondary)] hover:text-[var(--color-emerald-brand)]"
+              >
+                {SILOS.find((s) => s.slug === tool.silo)?.title}
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <p id="tools-empty" class="hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 text-center text-sm text-[var(--color-ink-secondary)]">
+      No calculators matched your filter. Try clearing the search box or choosing &ldquo;All 12 Tools&rdquo;.
+    </p>
+  </section>
+
+  <!-- Trust & Verification Section -->
+  <section class="mb-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div>
+        <h2 class="font-display text-base font-bold text-[var(--color-ink)]">
+          Verified Math Methodology
+        </h2>
+        <p class="mt-1.5 text-sm text-[var(--color-ink-secondary)]">
+          Every threshold and formula is locked to a single TypeScript rates module and tested against GOV.UK scenarios.
+        </p>
+        <a href="/methodology" class="mt-2 inline-block text-xs font-semibold text-[var(--color-emerald-brand)] hover:underline">
+          Read Methodology &rarr;
+        </a>
+      </div>
+      <div>
+        <h2 class="font-display text-base font-bold text-[var(--color-ink)]">
+          Zero Personal Data Stored
+        </h2>
+        <p class="mt-1.5 text-sm text-[var(--color-ink-secondary)]">
+          All calculations run locally in your browser. Salaries, absence records, and profit figures never leave your device.
+        </p>
+        <a href="/privacy" class="mt-2 inline-block text-xs font-semibold text-[var(--color-emerald-brand)] hover:underline">
+          Read Privacy Policy &rarr;
+        </a>
+      </div>
+      <div>
+        <h2 class="font-display text-base font-bold text-[var(--color-ink)]">
+          Transparent Estimation Scope
+        </h2>
+        <p class="mt-1.5 text-sm text-[var(--color-ink-secondary)]">
+          Designed for fast UK planning and HR budgeting — never as a substitute for formal legal or HMRC payroll advice.
+        </p>
+        <a href="/disclaimer" class="mt-2 inline-block text-xs font-semibold text-[var(--color-emerald-brand)] hover:underline">
+          Read Disclaimer &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <DisclaimerBanner />
+
+  <script is:inline>
+    (function () {
+      const searchInput = document.getElementById('tool-search');
+      const filterBtns = Array.from(document.querySelectorAll('.silo-filter-btn'));
+      const cards = Array.from(document.querySelectorAll('.tool-card'));
+      const emptyMsg = document.getElementById('tools-empty');
+      let activeSilo = 'all';
+
+      function applyFilter() {
+        const query = (searchInput && 'value' in searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const silos = (card.getAttribute('data-silos') || '').split(',');
+          const haystack = card.getAttribute('data-search') || '';
+          const matchesSilo = activeSilo === 'all' || silos.includes(activeSilo);
+          const matchesSearch = !query || haystack.includes(query);
+          const show = matchesSilo && matchesSearch;
+          card.classList.toggle('hidden', !show);
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyMsg) {
+          emptyMsg.classList.toggle('hidden', visibleCount > 0);
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSilo = btn.getAttribute('data-silo-filter') || 'all';
+          filterBtns.forEach((b) => {
+            const isActive = b === btn;
+            b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            b.className = isActive
+              ? 'silo-filter-btn cursor-pointer rounded-full border border-[var(--color-emerald-brand)] bg-[var(--color-emerald-soft)] px-3 py-1.5 text-xs font-semibold text-[var(--color-emerald-brand)] transition-colors'
+              : 'silo-filter-btn cursor-pointer rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-secondary)] transition-colors hover:border-[var(--color-border-strong)] hover:text-[var(--color-ink)]';
+          });
+          applyFilter();
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
