@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import { TOOLS } from '../../data/toolsRegistry';
+
+export async function getStaticPaths() {
+  const allGuides = await getCollection('guides');
+  return allGuides.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry, allGuides },
+  }));
+}
+
+const { entry, allGuides } = Astro.props;
+const { Content, headings } = await entry.render();
+
+const relatedTools = TOOLS.filter((t) => entry.data.relatedToolSlugs.includes(t.slug));
+const relatedGuides = allGuides
+  .filter((g) => entry.data.relatedGuideSlugs.includes(g.slug))
+  .map((g) => ({
+    slug: g.slug,
+    title: g.data.h1,
+    readingTime: g.data.readingTime,
+    category: g.data.category,
+  }));
+---
+
+<GuideLayout
+  title={entry.data.title}
+  metaDescription={entry.data.metaDescription}
+  h1={entry.data.h1}
+  category={entry.data.category}
+  siloSlug={entry.data.siloSlug}
+  pathname={`/guides/${entry.slug}`}
+  publishedDate={entry.data.publishedDate}
+  lastVerified={entry.data.lastVerified}
+  lastVerifiedLabel={entry.data.lastVerifiedLabel}
+  taxYearBadge={entry.data.taxYearBadge}
+  readingTime={entry.data.readingTime}
+  answerFirstSummary={entry.data.answerFirstSummary}
+  govUkUpdateNote={entry.data.govUkUpdateNote}
+  primaryToolSlug={entry.data.primaryToolSlug}
+  primaryToolLabel={entry.data.primaryToolLabel}
+  headings={headings}
+  faqs={entry.data.faqs}
+  govUkSources={entry.data.govUkSources}
+  relatedTools={relatedTools}
+  relatedGuides={relatedGuides}
+>
+  <Content />
+</GuideLayout>

@@ -26,14 +26,14 @@ const { currentPath = '/' } = Astro.props;
     </a>
 
     <!-- Desktop Nav (0 KB JS) -->
-    <nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
+    <nav aria-label="Primary navigation" class="hidden items-center gap-0.5 lg:flex">
       {SILOS.map((silo) => {
         const href = `/${silo.slug}`;
         const active = currentPath === href;
         return (
           <a
             href={href}
-            class={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+            class={`rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
               active
                 ? 'bg-[var(--color-emerald-soft)] text-[var(--color-emerald-brand)]'
                 : 'text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)]'
@@ -44,14 +44,24 @@ const { currentPath = '/' } = Astro.props;
         );
       })}
       <a
+        href="/guides"
+        class={`rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
+          currentPath.startsWith('/guides')
+            ? 'bg-[var(--color-emerald-soft)] text-[var(--color-emerald-brand)]'
+            : 'text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)]'
+        }`}
+      >
+        Guides
+      </a>
+      <a
         href="/methodology"
-        class={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+        class={`rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
           currentPath === '/methodology'
             ? 'bg-[var(--color-emerald-soft)] text-[var(--color-emerald-brand)]'
             : 'text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-subtle)] hover:text-[var(--color-ink)]'
         }`}
       >
-        Rates &amp; Sources
+        Rates
       </a>
     </nav>
 
@@ -81,6 +91,12 @@ const { currentPath = '/' } = Astro.props;
             </a>
           ))}
           <div class="my-1.5 border-t border-[var(--color-border)]" />
+          <a
+            href="/guides"
+            class="block rounded-xl px-3 py-2 text-sm font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-subtle)]"
+          >
+            UK Payroll &amp; HR Guides
+          </a>
           <a
             href="/methodology"
             class="block rounded-xl px-3 py-2 text-sm font-medium text-[var(--color-ink-secondary)] hover:bg-[var(--color-surface-subtle)]"
