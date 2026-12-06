@@ -1,0 +1,74 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { TermTimeCalc } from '../components/calculators/TermTimeCalc';
+import { getToolBySlug } from '../data/toolsRegistry';
+import { SITE_NAME, TAX_YEAR } from '../data/siteConfig';
+import { UK_RATES_2026 } from '../data/ukRates2026';
+
+const tool = getToolBySlug('term-time-only-salary-calculator')!;
+
+const ratesTable = [
+  {
+    label: 'Typical UK School Term Weeks',
+    value: '38 – 39 weeks',
+    note: '38 pupil weeks + up to 1 week (5 INSET days) = 39 working weeks',
+  },
+  {
+    label: 'Statutory Paid Holiday Floor',
+    value: `${(UK_RATES_2026.holiday.irregularHoursAccrualRate * 100).toFixed(2)}%`,
+    note: '39 working weeks × 12.07% = 4.71 weeks; NJC contracts typically pay 5.6–6.6 weeks',
+  },
+  {
+    label: 'Standard Annual Divisors',
+    value: '52 or 52.1429 wks',
+    note: 'Green Book / MAT contracts commonly use 52.1429 (365 ÷ 7) or 52 weeks',
+  },
+];
+
+const workedExampleSteps = [
+  'Take a Teaching Assistant on a £28,000 FTE salary (37 FTE hrs/wk), working 39 term weeks plus 5.6 paid holiday weeks.',
+  'Add working and paid holiday weeks: 39 + 5.6 = 44.60 paid weeks.',
+  'Calculate the weeks ratio (52-week basis): 44.60 ÷ 52 = 85.77%.',
+  'Calculate the hours ratio: 32.5 ÷ 37 = 87.84%.',
+  'Multiply FTE salary by both ratios: £28,000 × 0.85769 × 0.87838 = £21,095.63/yr (£1,757.97 equalised monthly pay × 12).',
+];
+
+const faqs = [
+  {
+    question: 'Why are Term-Time Only (TTO) salaries paid in 12 equal monthly instalments?',
+    answer:
+      'Schools and local authorities spread the total annual TTO salary (working weeks plus paid holiday weeks) evenly across 12 months so staff receive a predictable monthly payslip during unpaid school closure weeks.',
+  },
+  {
+    question: 'What is the difference between 52 weeks and 52.1429 weeks in TTO payroll?',
+    answer:
+      '52.1429 equals 365 days divided by 7 days per week. Many NJC / local authority payroll systems divide by 52.1429 (or 52.143) so annual salary matches a full calendar year rather than 364 days.',
+  },
+  {
+    question: 'How does the 12.07% rule apply to Term-Time Only holiday pay?',
+    answer:
+      'Under UK holiday pay rules for part-year workers, statutory leave accrues at 12.07% of hours/weeks worked (e.g. 39 × 12.07% = 4.71 weeks). Most school NJC agreements provide 5.6 or more paid holiday weeks, exceeding this statutory minimum.',
+  },
+  {
+    question: 'Do INSET training days count inside working weeks?',
+    answer:
+      'Yes. A standard 38-week school teaching calendar plus 5 mandatory INSET days is normally contracted as 39 working weeks.',
+  },
+];
+---
+
+<ToolLayout
+  tool={tool}
+  metaTitle={`Term-Time Only Salary Calculator (${TAX_YEAR} UK Schools & NJC) | ${SITE_NAME}`}
+  metaDescription="Calculate equalised 12-month UK school and NJC Term-Time Only (TTO) pay from FTE salary, working weeks (39w), paid holiday weeks, hours, and 52 vs 52.1429 divisor."
+  h1="Term-Time Only (TTO) Salary Calculator"
+  answerFirstSummary="UK Term-Time Only (TTO) pay converts a full-time equivalent salary into an equalised 12-month salary using: TTO Annual Pay = FTE Salary × ((Working Weeks + Paid Holiday Weeks) ÷ 52 or 52.1429) × (Actual Weekly Hours ÷ FTE Hours). This ensures paid holiday entitlement is spread evenly across the year."
+  formulaText="Annual TTO Salary = FTE Salary × ((Working Weeks + Paid Holiday Weeks) ÷ 52 or 52.1429) × (Actual Hrs ÷ FTE Hrs)"
+  ratesTable={ratesTable}
+  workedExampleTitle="Worked Example: 39 Weeks, 32.5 Hours, £28,000 FTE"
+  workedExampleSteps={workedExampleSteps}
+  faqs={faqs}
+  guideAvailable={false}
+>
+  <TermTimeCalc client:load />
+</ToolLayout>

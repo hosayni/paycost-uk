@@ -283,7 +283,7 @@ export const TOOLS: ToolDefinition[] = [
       label: 'GOV.UK: Taking sick leave & fit notes',
       url: 'https://www.gov.uk/taking-sick-leave',
     },
-    status: 'coming-soon',
+    status: 'live',
   },
   {
     slug: 'pro-rata-salary-calculator',
@@ -302,7 +302,7 @@ export const TOOLS: ToolDefinition[] = [
       label: 'GOV.UK: Part-time workers rights',
       url: 'https://www.gov.uk/part-time-worker-rights',
     },
-    status: 'coming-soon',
+    status: 'live',
   },
   {
     slug: 'term-time-only-salary-calculator',
@@ -321,7 +321,7 @@ export const TOOLS: ToolDefinition[] = [
       label: 'GOV.UK: Holiday entitlement for part-year workers',
       url: 'https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement',
     },
-    status: 'coming-soon',
+    status: 'live',
   },
   {
     slug: 'hourly-to-salary-calculator',
@@ -340,7 +340,7 @@ export const TOOLS: ToolDefinition[] = [
       label: 'GOV.UK: National Minimum Wage and Living Wage rates',
       url: 'https://www.gov.uk/national-minimum-wage-rates',
     },
-    status: 'coming-soon',
+    status: 'live',
   },
   {
     slug: 'overtime-pay-calculator',
@@ -359,7 +359,7 @@ export const TOOLS: ToolDefinition[] = [
       label: 'GOV.UK: Overtime — your rights',
       url: 'https://www.gov.uk/overtime-your-rights',
     },
-    status: 'coming-soon',
+    status: 'live',
   },
   {
     slug: 'employer-ni-calculator',
@@ -378,7 +378,7 @@ export const TOOLS: ToolDefinition[] = [
       label: 'HMRC: Rates and thresholds for employers 2026 to 2027',
       url: 'https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027',
     },
-    status: 'coming-soon',
+    status: 'live',
   },
   {
     slug: 'employee-cost-calculator',

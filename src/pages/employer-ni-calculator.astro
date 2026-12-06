@@ -1,0 +1,84 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { EmployerNiCalc } from '../components/calculators/EmployerNiCalc';
+import { getToolBySlug } from '../data/toolsRegistry';
+import { SITE_NAME, TAX_YEAR } from '../data/siteConfig';
+import { UK_RATES_2026 } from '../data/ukRates2026';
+
+const tool = getToolBySlug('employer-ni-calculator')!;
+const { employerNi } = UK_RATES_2026;
+
+const ratesTable = [
+  {
+    label: 'Employer NI Rate (Class 1 Secondary, 1A, 1B)',
+    value: `${(employerNi.rate * 100).toFixed(0)}%`,
+    note: 'Applies to all earnings above the category zero-rate threshold',
+  },
+  {
+    label: 'Category A Secondary Threshold (ST)',
+    value: `£${employerNi.secondaryThreshold.annual.toLocaleString('en-GB')} / yr`,
+    note: `£${employerNi.secondaryThreshold.monthly}/month or £${employerNi.secondaryThreshold.weekly}/week`,
+  },
+  {
+    label: 'Cat M (Under 21), H (Apprentice <25), V (Veterans)',
+    value: `0% to £${employerNi.upperSecondaryThreshold.annual.toLocaleString('en-GB')}`,
+    note: `£${employerNi.upperSecondaryThreshold.monthly.toLocaleString('en-GB')}/mo · £${employerNi.upperSecondaryThreshold.weekly}/wk; 15% above`,
+  },
+  {
+    label: 'Cat F (Freeport) & Cat N (Investment Zone)',
+    value: `0% to £${employerNi.freeportUpperSecondaryThreshold.annual.toLocaleString('en-GB')}`,
+    note: `£${employerNi.freeportUpperSecondaryThreshold.monthly.toLocaleString('en-GB')}/mo · £${employerNi.freeportUpperSecondaryThreshold.weekly}/wk; 15% above`,
+  },
+  {
+    label: 'Employment Allowance (2026/27)',
+    value: `£${employerNi.employmentAllowance.maxAnnual.toLocaleString('en-GB')} / yr max`,
+    note: 'Previous £100,000 Class 1 NI cap removed; single-director companies excluded',
+  },
+];
+
+const workedExampleSteps = [
+  'Take a standard Category A employee earning £35,000 gross per year.',
+  'Subtract the 2026/27 Secondary Threshold (£5,000): £35,000 − £5,000 = £30,000 NI-able earnings.',
+  'Multiply NI-able earnings by the 15% Class 1 Secondary rate: £30,000 × 0.15 = £4,500.00/yr (£375.00/month).',
+  'If the employee is aged under 21 (Category M), the threshold rises to £50,270, reducing Employer NI on £35,000 to £0.00.',
+];
+
+const faqs = [
+  {
+    question: 'What is the UK Employer National Insurance rate and threshold in 2026/27?',
+    answer:
+      'For standard Category A employees in the 2026/27 tax year, Employers pay 15% Class 1 Secondary National Insurance on all earnings above the £5,000/year Secondary Threshold (£417/month or £96/week).',
+  },
+  {
+    question: 'Which employees pay 0% Employer NI up to £50,270?',
+    answer:
+      'Employees under age 21 (Category M), qualifying apprentices under age 25 (Category H), and qualifying armed forces veterans in their first 12 months of civilian employment (Category V) attract 0% Employer NI up to the £50,270 Upper Secondary Threshold.',
+  },
+  {
+    question: 'How does the £10,500 Employment Allowance work in 2026/27?',
+    answer:
+      'Eligible UK employers can reduce their annual Class 1 Secondary Employer NI bill by up to £10,500 via payroll EPS. The previous £100,000 prior-year NI cap has been removed, though single-director companies with no other staff earning above £5,000 remain ineligible.',
+  },
+  {
+    question: 'What is the Class 1A and 1B Employer NI rate for benefits in kind?',
+    answer:
+      'Class 1A (on P11D benefits in kind and termination awards over £30,000) and Class 1B (on PAYE Settlement Agreements) are also charged at 15% in 2026/27.',
+  },
+];
+---
+
+<ToolLayout
+  tool={tool}
+  metaTitle={`Employer NI Calculator (${TAX_YEAR} UK 15% Over £5,000 & Cat M/H/V) | ${SITE_NAME}`}
+  metaDescription="Calculate 2026/27 UK Employer Class 1 Secondary National Insurance (15% above £5,000 ST) across Categories A, M, H, V, F, and N plus the £10,500 Employment Allowance."
+  h1="Employer National Insurance Calculator (2026/27)"
+  answerFirstSummary="In 2026/27, UK employers pay 15% Class 1 Secondary National Insurance on Category A earnings above £5,000 per year (£417/month or £96/week). Zero-rate bands apply up to £50,270 for under-21s (Cat M), apprentices under 25 (Cat H), and veterans (Cat V), and eligible employers can offset up to £10,500 via the Employment Allowance."
+  formulaText="Employer NI = max(0, Annual Gross − Category Threshold) × 15%  (minus eligible Employment Allowance up to £10,500)"
+  ratesTable={ratesTable}
+  workedExampleTitle="Worked Example: £35,000 Salary (Category A)"
+  workedExampleSteps={workedExampleSteps}
+  faqs={faqs}
+  guideAvailable={false}
+>
+  <EmployerNiCalc client:load />
+</ToolLayout>

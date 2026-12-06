@@ -13,6 +13,7 @@ import { SILOS, TOOLS } from '../data/toolsRegistry';
 import { UK_RATES_2026 } from '../data/ukRates2026';
 
 const pageTitle = `${SITE_NAME} — UK HR, Payroll & SME Tax Calculators (${TAX_YEAR})`;
+const liveCount = TOOLS.filter((t) => t.status === 'live').length;
 ---
 
 <BaseLayout title={pageTitle} description={SITE_DESCRIPTION} pathname="/">
@@ -156,7 +157,7 @@ const pageTitle = `${SITE_NAME} — UK HR, Payroll & SME Tax Calculators (${TAX_
           All 12 UK Calculators
         </h2>
         <p class="text-sm text-[var(--color-ink-secondary)]">
-          Pure TypeScript {TAX_YEAR} math engines verified against GOV.UK test cases; interactive pages roll out in Steps 2–3.
+          {liveCount} of {TOOLS.length} interactive calculators live now — powered by pure TypeScript {TAX_YEAR} GOV.UK math engines.
         </p>
       </div>
 

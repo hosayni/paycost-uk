@@ -1,0 +1,79 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { HourlySalaryCalc } from '../components/calculators/HourlySalaryCalc';
+import { getToolBySlug } from '../data/toolsRegistry';
+import { SITE_NAME, TAX_YEAR } from '../data/siteConfig';
+import { UK_RATES_2026 } from '../data/ukRates2026';
+
+const tool = getToolBySlug('hourly-to-salary-calculator')!;
+const { current2026, confirmed2027 } = UK_RATES_2026.minimumWage;
+
+const ratesTable = [
+  {
+    label: '21 and over (National Living Wage)',
+    value: `£${current2026.nlw21Plus.toFixed(2)} / hr`,
+    note: `Confirmed rise to £${confirmed2027.nlw21Plus.toFixed(2)}/hr from 1 April 2027 (+3.9%)`,
+  },
+  {
+    label: '18 to 20 years old (NMW)',
+    value: `£${current2026.rate18To20.toFixed(2)} / hr`,
+    note: `Confirmed rise to £${confirmed2027.rate18To20.toFixed(2)}/hr from 1 April 2027`,
+  },
+  {
+    label: 'Under 18 & Apprentice Rate',
+    value: `£${current2026.under18AndApprentice.toFixed(2)} / hr`,
+    note: `Confirmed rise to £${confirmed2027.under18AndApprentice.toFixed(2)}/hr from 1 April 2027`,
+  },
+  {
+    label: 'Accommodation Offset',
+    value: `£${current2026.accommodationOffsetPerDay.toFixed(2)} / day`,
+    note: `Confirmed rise to £${confirmed2027.accommodationOffsetPerDay.toFixed(2)}/day from 1 April 2027`,
+  },
+];
+
+const workedExampleSteps = [
+  `Take the 2026/27 National Living Wage of £${current2026.nlw21Plus.toFixed(2)}/hr for a full-time 37.5-hour week.`,
+  'Multiply hours per week by 52 paid weeks: 37.5 × 52 = 1,950 annual paid hours.',
+  `Multiply hourly rate by annual hours: £${current2026.nlw21Plus.toFixed(2)} × 1,950 = £24,784.50 gross annual salary (£2,065.38/month).`,
+  `When the NLW rises to £${confirmed2027.nlw21Plus.toFixed(2)}/hr on 1 April 2027, that same 37.5-hour role rises to £25,759.50/yr (+£975.00/yr).`,
+];
+
+const faqs = [
+  {
+    question: 'What is £12.71 an hour as an annual salary in the UK?',
+    answer:
+      'At 37.5 hours per week across 52 weeks (1,950 hours), £12.71/hr equals £24,784.50 per year (£2,065.38/month). At 40 hours per week (2,080 hours), it equals £26,436.80 per year.',
+  },
+  {
+    question: 'What is the confirmed UK National Living Wage for April 2027?',
+    answer:
+      'On 28 October 2026 the Government accepted the Low Pay Commission recommendations taking the 21+ National Living Wage up by 50p (+3.9%) from £12.71 to £13.21 per hour from 1 April 2027.',
+  },
+  {
+    question: 'Does the £8.00 apprentice rate apply to all apprentices?',
+    answer:
+      'The £8.00/hr apprentice rate (rising to £8.31 in April 2027) applies to apprentices aged under 19, or aged 19+ in the first year of their apprenticeship. Apprentices aged 21+ who have completed year 1 must be paid the £12.71 NLW.',
+  },
+  {
+    question: 'How many weeks should contractors use instead of 52?',
+    answer:
+      'Salaried employees receive paid annual leave across 52 weeks, whereas independent contractors or hourly freelancers who are not paid during holidays often model 46 to 48 billable weeks per year.',
+  },
+];
+---
+
+<ToolLayout
+  tool={tool}
+  metaTitle={`Hourly to Salary Calculator UK (${TAX_YEAR} £12.71 NLW & Apr 2027 Check) | ${SITE_NAME}`}
+  metaDescription="Convert UK hourly rates to annual, monthly, and weekly salaries (and vice versa) with instant 2026/27 National Living Wage (£12.71) and confirmed April 2027 (£13.21) checks."
+  h1="Hourly to Salary Calculator (UK 2026/27)"
+  answerFirstSummary="To convert an hourly rate to a UK annual salary, multiply Hourly Rate × Hours per Week × Paid Weeks per Year (52 for salaried staff). In 2026/27, workers aged 21+ must earn at least the £12.71/hr National Living Wage (£24,784.50/yr for 37.5 hours), rising to £13.21/hr on 1 April 2027."
+  formulaText="Annual Salary = Hourly Rate × Weekly Hours × Paid Weeks  |  Hourly Rate = Annual Salary ÷ (Weekly Hours × Paid Weeks)"
+  ratesTable={ratesTable}
+  workedExampleTitle="Worked Example: 2026/27 National Living Wage (£12.71/hr)"
+  workedExampleSteps={workedExampleSteps}
+  faqs={faqs}
+  guideAvailable={false}
+>
+  <HourlySalaryCalc client:load />
+</ToolLayout>

@@ -1,0 +1,73 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { ProRataCalc } from '../components/calculators/ProRataCalc';
+import { getToolBySlug } from '../data/toolsRegistry';
+import { SITE_NAME, TAX_YEAR } from '../data/siteConfig';
+import { UK_RATES_2026 } from '../data/ukRates2026';
+
+const tool = getToolBySlug('pro-rata-salary-calculator')!;
+
+const ratesTable = [
+  {
+    label: 'Statutory Holiday Entitlement',
+    value: `${UK_RATES_2026.holiday.statutoryWeeks} weeks / yr`,
+    note: `Capped at ${UK_RATES_2026.holiday.maxStatutoryDaysPerYear} days for 5+ days/week; scaled pro-rata for part-time staff`,
+  },
+  {
+    label: 'Standard UK Weeks per Year',
+    value: `${UK_RATES_2026.taxYear.weeksPerYear} weeks`,
+    note: 'Monthly gross pay divides pro-rata annual salary evenly by 12',
+  },
+  {
+    label: '2026/27 National Living Wage (21+)',
+    value: `£${UK_RATES_2026.minimumWage.current2026.nlw21Plus.toFixed(2)} / hr`,
+    note: `Confirmed rise to £${UK_RATES_2026.minimumWage.confirmed2027.nlw21Plus.toFixed(2)}/hr on 1 April 2027`,
+  },
+];
+
+const workedExampleSteps = [
+  'Start with a Full-Time Equivalent (FTE) salary of £35,000 for a 5-day (37.5-hour) working week.',
+  'Calculate the part-time FTE ratio for 3 days per week: 3 ÷ 5 = 0.60 (60% FTE).',
+  'Multiply FTE salary by 0.60: £35,000 × 0.60 = £21,000.00 pro-rata annual salary (£1,750.00/month).',
+  'Calculate pro-rata statutory holiday: 3 days × 5.6 weeks = 16.8 days per leave year (including bank holidays).',
+];
+
+const faqs = [
+  {
+    question: 'How do you calculate a pro-rata salary in the UK?',
+    answer:
+      'Divide your actual weekly hours (or days) by the full-time equivalent hours (or days), then multiply by the FTE annual salary. For example, working 3 days instead of 5 on a £35,000 FTE salary gives (3 ÷ 5) × £35,000 = £21,000 per year.',
+  },
+  {
+    question: 'How is pro-rata holiday entitlement calculated for part-time workers?',
+    answer:
+      'Multiply the number of days (or hours) worked per week by 5.6. A 3-day-a-week worker receives 3 × 5.6 = 16.8 days of statutory paid annual leave, including bank holidays falling on normal working days.',
+  },
+  {
+    question: 'Should pro-rata pay be calculated by hours or days?',
+    answer:
+      'Use hours when your shift lengths vary or differ from full-time day lengths (for example, 22.5 hours against a 37.5-hour FTE week). Use days when every working day has the same contracted hours.',
+  },
+  {
+    question: 'Do part-time workers have the same hourly rate as full-time staff?',
+    answer:
+      'Yes. Under UK Part-Time Workers Regulations, part-time staff are entitled to the same basic hourly pay rate as comparable full-time colleagues.',
+  },
+];
+---
+
+<ToolLayout
+  tool={tool}
+  metaTitle={`Pro-Rata Salary Calculator (${TAX_YEAR} UK Part-Time Pay & Leave) | ${SITE_NAME}`}
+  metaDescription="Convert full-time equivalent (FTE) salaries to part-time UK annual, monthly, weekly, and hourly pay plus 5.6-week pro-rata statutory holiday entitlement."
+  h1="Pro-Rata Salary Calculator (UK 2026/27)"
+  answerFirstSummary="A UK pro-rata salary scales a Full-Time Equivalent (FTE) package by the fraction of full-time hours or days you work: Pro-Rata Salary = FTE Salary × (Actual Units ÷ FTE Units). For 2026/27, statutory paid annual leave scales by the exact same proportion using 5.6 weeks × actual working days or hours per week."
+  formulaText="Pro-Rata Salary = FTE Salary × (Actual Hours or Days ÷ FTE Hours or Days) × (Working Weeks ÷ 52)"
+  ratesTable={ratesTable}
+  workedExampleTitle="Worked Example: £35,000 FTE Working 3 Days/Week"
+  workedExampleSteps={workedExampleSteps}
+  faqs={faqs}
+  guideAvailable={false}
+>
+  <ProRataCalc client:load />
+</ToolLayout>

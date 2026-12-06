@@ -1,0 +1,66 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { OvertimeCalc } from '../components/calculators/OvertimeCalc';
+import { getToolBySlug } from '../data/toolsRegistry';
+import { SITE_NAME, TAX_YEAR } from '../data/siteConfig';
+import { UK_RATES_2026 } from '../data/ukRates2026';
+
+const tool = getToolBySlug('overtime-pay-calculator')!;
+
+const ratesTable = [
+  { label: 'Time and a Quarter (1.25×)', value: '125% of base', note: 'Common weekday evening or extended shift rate' },
+  { label: 'Time and a Half (1.5×)', value: '150% of base', note: 'Standard UK weekday/Saturday overtime multiplier' },
+  { label: 'Double Time (2.0×)', value: '200% of base', note: 'Common Sunday or UK bank holiday multiplier' },
+  {
+    label: 'Minimum Wage Floor (21+)',
+    value: `£${UK_RATES_2026.minimumWage.current2026.nlw21Plus.toFixed(2)} / hr`,
+    note: 'Total pay divided by total hours must meet 2026/27 NMW/NLW',
+  },
+];
+
+const workedExampleSteps = [
+  'Base pay: 37.5 regular hours at £18.00/hr = £675.00.',
+  'Tier 1 overtime: 5 hours at 1.5× (£27.00/hr) = £135.00.',
+  'Tier 2 overtime: 2 hours at 2.0× (£36.00/hr) = £72.00.',
+  'Add regular and overtime pay: £675.00 + £135.00 + £72.00 = £882.00 gross across 44.5 total hours (£19.82/hr blended rate).',
+];
+
+const faqs = [
+  {
+    question: 'Do UK employers have to pay extra for overtime?',
+    answer:
+      'There is no automatic statutory right in the UK to enhanced overtime multipliers such as 1.5× or 2.0× — overtime rates depend on the employment contract. However, average pay across total hours worked must never fall below the National Minimum/Living Wage.',
+  },
+  {
+    question: 'Is overtime pay included when calculating holiday pay?',
+    answer:
+      'Yes. Regular guaranteed or non-guaranteed overtime that forms part of normal remuneration must be reflected in the first 4 weeks of statutory annual leave pay (and full 5.6 weeks for irregular-hours workers).',
+  },
+  {
+    question: 'Is overtime subject to Employer National Insurance and Income Tax?',
+    answer:
+      'Yes. Overtime is treated as normal gross earnings for PAYE Income Tax, Employee NI, and 15% Employer NI in the pay period it is paid.',
+  },
+  {
+    question: 'How do I calculate overtime from an annual salary?',
+    answer:
+      'Divide your annual salary by (contracted weekly hours × 52 weeks) to obtain your basic hourly rate, then multiply that hourly rate by your contracted overtime multiplier (e.g. 1.5×).',
+  },
+];
+---
+
+<ToolLayout
+  tool={tool}
+  metaTitle={`Overtime Pay Calculator UK (${TAX_YEAR} 1.5x, 2x & Blended Rate) | ${SITE_NAME}`}
+  metaDescription="Calculate UK regular pay, multi-tier overtime pay (1.25x, 1.5x, 2.0x, or custom), gross totals, and effective blended hourly rate from hourly pay or annual salary."
+  h1="Overtime Pay Calculator (UK 2026/27)"
+  answerFirstSummary="Calculate UK gross overtime pay by adding regular hours at base rate plus each overtime tier multiplied by its contractual multiplier: Gross Pay = (Base Rate × Regular Hrs) + (Base Rate × Multiplier × Overtime Hrs). Average hourly pay across all hours must always remain at or above the 2026/27 £12.71 National Living Wage."
+  formulaText="Total Gross = (Rate × Regular Hrs) + (Rate × M1 × OT1 Hrs) + (Rate × M2 × OT2 Hrs)"
+  ratesTable={ratesTable}
+  workedExampleTitle="Worked Example: £18/hr + 5h @ 1.5× + 2h @ 2.0×"
+  workedExampleSteps={workedExampleSteps}
+  faqs={faqs}
+  guideAvailable={false}
+>
+  <OvertimeCalc client:load />
+</ToolLayout>

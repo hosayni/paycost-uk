@@ -1,0 +1,62 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { BradfordCalc } from '../components/calculators/BradfordCalc';
+import { getToolBySlug } from '../data/toolsRegistry';
+import { SITE_NAME, TAX_YEAR } from '../data/siteConfig';
+
+const tool = getToolBySlug('bradford-factor-calculator')!;
+
+const ratesTable = [
+  { label: '0 – 50 points', value: 'Acceptable', note: 'No formal HR action; routine return-to-work check-in' },
+  { label: '51 – 124 points', value: 'Informal Review', note: 'Supportive discussion to identify patterns or adjustments' },
+  { label: '125 – 399 points', value: 'Stage 1 Written Warning', note: 'Formal attendance improvement target (customisable)' },
+  { label: '400 – 649 points', value: 'Stage 2 Final Warning', note: 'Final warning & occupational health review' },
+  { label: '650+ points', value: 'Stage 3 Dismissal Review', note: 'Formal capability hearing under ACAS Code of Practice' },
+];
+
+const workedExampleSteps = [
+  'Count separate sickness absence spells over a rolling 52-week window: S = 4 spells.',
+  'Sum the total working days missed across those spells: D = 10 days.',
+  'Square the number of spells: 4 × 4 = 16.',
+  'Multiply S² by total days missed: 16 × 10 = 160 points (Stage 1 Written Warning benchmark).',
+];
+
+const faqs = [
+  {
+    question: 'What is the Bradford Factor formula?',
+    answer:
+      'The Bradford Factor formula is B = S² × D, where S is the number of separate absence spells in a rolling 52-week period and D is the total number of days absent. Squaring S weights frequent short-term absences much more heavily than a single longer spell.',
+  },
+  {
+    question: 'What is a typical UK Bradford Factor trigger threshold?',
+    answer:
+      'Many UK employers set benchmarks around 51 (Informal Review), 125 (Stage 1 Written Warning), 400 (Stage 2 Final Warning), and 650+ (Dismissal / Capability Review), though thresholds are not set by statute and can be customised in company policy.',
+  },
+  {
+    question: 'Which absences must be excluded under UK employment law?',
+    answer:
+      'To comply with the Equality Act 2010, UK employers should exclude or apply higher reasonable-adjustment trigger thresholds for disability-related absences, pregnancy-related illness, maternity leave, and industrial injuries.',
+  },
+  {
+    question: 'Why does 4 spells of 10 days score higher than 1 spell of 10 days?',
+    answer:
+      'One 10-day spell scores 1² × 10 = 10, whereas 4 separate spells totalling 10 days scores 4² × 10 = 160 — sixteen times higher because repeated unscheduled disruptions affect operational cover more severely.',
+  },
+];
+---
+
+<ToolLayout
+  tool={tool}
+  metaTitle={`Bradford Factor Calculator (${TAX_YEAR} UK HR Triggers) | ${SITE_NAME}`}
+  metaDescription="Free UK Bradford Factor calculator (B = S² × D) with single-employee episode log, Equality Act 2010 exclusions, team table CSV export, and 5-tier HR trigger bands."
+  h1="Bradford Factor Calculator (UK HR & Absence)"
+  answerFirstSummary="The Bradford Factor measures the operational impact of employee sickness absence over a rolling 52-week window using B = S² × D (spells squared times total days absent). Most UK employers use 51 (Informal Review), 125 (Written Warning), 400 (Final Warning), and 650+ (Capability Review) as benchmark triggers, excluding disability and pregnancy absences under the Equality Act 2010."
+  formulaText="Bradford Score (B) = S × S × D  (where S = countable spells in 52 weeks, D = total days absent)"
+  ratesTable={ratesTable}
+  workedExampleTitle="Worked Example: 4 Spells Totalling 10 Days"
+  workedExampleSteps={workedExampleSteps}
+  faqs={faqs}
+  guideAvailable={false}
+>
+  <BradfordCalc client:load />
+</ToolLayout>
