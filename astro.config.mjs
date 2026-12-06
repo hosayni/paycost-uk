@@ -13,7 +13,9 @@ export default defineConfig({
   },
   integrations: [
     react(),
-    sitemap(),
+    sitemap({
+      filter: (page) => !page.endsWith('/404') && !page.endsWith('/404/'),
+    }),
   ],
   vite: {
     plugins: [tailwindcss()],

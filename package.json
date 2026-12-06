@@ -9,7 +9,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "verify:math": "tsx scripts/verifyMath.ts"
+    "verify:math": "tsx scripts/verifyMath.ts",
+    "verify:guides": "tsx scripts/verifyGuides.ts",
+    "verify:seo": "tsx scripts/verifySeo.ts"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.0",

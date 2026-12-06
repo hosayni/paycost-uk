@@ -13,13 +13,13 @@ export const DISCLAIMER_TEXT =
   'Estimate only — based on published 2026/27 UK statutory rates. Figures are indicative and do not constitute tax, payroll, or legal advice. Always verify final payroll runs against HMRC PAYE tools or a qualified accountant.';
 
 /**
- * Build a canonical URL matching Astro's `trailingSlash: 'never'` rule.
- * Root `/` returns `SITE_URL` (`https://calcgrid.me`); non-root paths strip any trailing slash.
+ * Build a canonical URL matching Astro's `trailingSlash: 'never'` and `sitemap` output.
+ * Root `/` returns `https://calcgrid.me/`; non-root paths strip any trailing slash.
  */
 export function buildCanonical(pathname: string): string {
   const cleanPath = pathname.replace(/\/+$/, '');
   if (!cleanPath || cleanPath === '') {
-    return SITE_URL;
+    return `${SITE_URL}/`;
   }
   const normalized = cleanPath.startsWith('/') ? cleanPath : `/${cleanPath}`;
   return `${SITE_URL}${normalized}`;
