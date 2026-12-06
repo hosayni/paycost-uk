@@ -1,0 +1,79 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { VatCalc } from '../components/calculators/VatCalc';
+import { getToolBySlug } from '../data/toolsRegistry';
+import { SITE_NAME, TAX_YEAR } from '../data/siteConfig';
+import { UK_RATES_2026 } from '../data/ukRates2026';
+
+const tool = getToolBySlug('vat-calculator-uk')!;
+const { vat } = UK_RATES_2026;
+
+const ratesTable = [
+  {
+    label: 'Standard UK VAT Rate',
+    value: `${(vat.standardRate * 100).toFixed(0)}%`,
+    note: 'Applies to most UK goods and services (add × 1.20; remove ÷ 1.20)',
+  },
+  {
+    label: 'Reduced UK VAT Rate',
+    value: `${(vat.reducedRate * 100).toFixed(0)}%`,
+    note: 'Applies to domestic fuel/power, energy-saving materials & certain items',
+  },
+  {
+    label: 'Zero-Rated VAT',
+    value: `${(vat.zeroRate * 100).toFixed(0)}%`,
+    note: 'Most food, books, newspapers, and children’s clothing (still VAT-taxable turnover)',
+  },
+  {
+    label: 'VAT Registration / Deregistration Thresholds',
+    value: `£${vat.registrationThreshold.toLocaleString('en-GB')} / £${vat.deregistrationThreshold.toLocaleString('en-GB')}`,
+    note: 'Mandatory VAT registration if rolling 12-month taxable turnover exceeds £90,000',
+  },
+];
+
+const workedExampleSteps = [
+  'Adding 20% VAT to £1,000.00 net: £1,000.00 × 0.20 = £200.00 VAT -> £1,200.00 gross total.',
+  'Removing 20% VAT from £120.00 gross: divide by 1.20 -> £120.00 ÷ 1.20 = £100.00 net price.',
+  'Subtract net from gross to extract the VAT portion: £120.00 − £100.00 = £20.00 VAT.',
+  'Use the Invoice Batch tab to combine mixed 20% and 5% line items and export a CSV.',
+];
+
+const faqs = [
+  {
+    question: 'How do you remove 20% VAT from a UK gross price?',
+    answer:
+      'Divide the VAT-inclusive gross figure by 1.20 (not minus 20%) to find the net price. For example, £120.00 ÷ 1.20 = £100.00 net, leaving £20.00 VAT. Subtracting 20% of £120 would incorrectly give £96.',
+  },
+  {
+    question: 'What is the UK VAT registration threshold in 2026/27?',
+    answer:
+      'UK businesses must register for VAT if their rolling 12-month VAT-taxable turnover exceeds £90,000 (or they expect it to exceed £90,000 in the next 30 days alone). The deregistration threshold is £88,000.',
+  },
+  {
+    question: 'Do zero-rated sales count towards the £90,000 VAT registration threshold?',
+    answer:
+      'Yes. Zero-rated supplies (0% VAT) are still VAT-taxable supplies and count toward the £90,000 threshold, unlike VAT-exempt supplies.',
+  },
+  {
+    question: 'How do you extract 5% reduced VAT from a gross bill?',
+    answer:
+      'Divide the VAT-inclusive gross amount by 1.05 to obtain the net figure, then subtract net from gross for the 5% VAT portion.',
+  },
+];
+---
+
+<ToolLayout
+  tool={tool}
+  metaTitle={`UK VAT Calculator (${TAX_YEAR} Add/Remove 20%, 5% & Batch CSV) | ${SITE_NAME}`}
+  metaDescription="Add or remove 20% standard or 5% reduced UK VAT instantly, build multi-line VAT invoices with CSV export, and check the £90,000 HMRC registration threshold."
+  h1="UK VAT Calculator (20% / 5% & Invoice Batch)"
+  answerFirstSummary="To add 20% UK VAT to a net price, multiply by 1.20; to remove 20% VAT from a gross price, divide by 1.20 (for 5% reduced VAT, use 1.05). UK businesses must register for VAT once rolling 12-month taxable turnover exceeds £90,000 (£88,000 deregistration limit)."
+  formulaText="Add VAT: Gross = Net × (1 + Rate)  |  Remove VAT: Net = Gross ÷ (1 + Rate)"
+  ratesTable={ratesTable}
+  workedExampleTitle="Worked Examples: Add 20% (£1,000) & Remove 20% (£120)"
+  workedExampleSteps={workedExampleSteps}
+  faqs={faqs}
+  guideAvailable={false}
+>
+  <VatCalc client:load />
+</ToolLayout>

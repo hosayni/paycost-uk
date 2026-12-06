@@ -1,0 +1,79 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { CorpTaxCalc } from '../components/calculators/CorpTaxCalc';
+import { getToolBySlug } from '../data/toolsRegistry';
+import { SITE_NAME, TAX_YEAR } from '../data/siteConfig';
+import { UK_RATES_2026 } from '../data/ukRates2026';
+
+const tool = getToolBySlug('corporation-tax-calculator')!;
+const { corporationTax } = UK_RATES_2026;
+
+const ratesTable = [
+  {
+    label: 'Small Profits Rate (<= £50,000)',
+    value: `${(corporationTax.smallProfitsRate * 100).toFixed(0)}%`,
+    note: 'Applies where augmented profits do not exceed £50,000 (0 associated companies, 365 days)',
+  },
+  {
+    label: 'Main Corporation Tax Rate (>= £250,000)',
+    value: `${(corporationTax.mainRate * 100).toFixed(0)}%`,
+    note: 'Applies where augmented profits reach £250,000+ (and to close investment-holding companies)',
+  },
+  {
+    label: 'Marginal Relief Standard Fraction (£50k–£250k)',
+    value: '3 / 200 (0.015)',
+    note: `Creates an effective ${(corporationTax.effectiveMarginalRate * 100).toFixed(1)}% marginal rate inside the band`,
+  },
+  {
+    label: 'Associated Companies Limit Rule',
+    value: '÷ (1 + Associated)',
+    note: 'Both £50k and £250k thresholds divide equally across associated companies & short periods',
+  },
+];
+
+const workedExampleSteps = [
+  'Standalone UK limited company (0 associated companies, 365 days) with £100,000 taxable profit and £0 exempt distributions.',
+  'Calculate gross tax at the 25% main rate: £100,000 × 25% = £25,000.00.',
+  'Calculate Marginal Relief: (3 ÷ 200) × (£250,000 − £100,000) × (£100,000 ÷ £100,000) = 0.015 × £150,000 = £2,250.00.',
+  'Subtract Marginal Relief from 25% gross tax: £25,000.00 − £2,250.00 = £22,750.00 Corporation Tax (22.75% effective rate).',
+];
+
+const faqs = [
+  {
+    question: 'What are the UK Corporation Tax rates for FY 2026/27?',
+    answer:
+      'For a standalone company with a 12-month accounting period, profits up to £50,000 are taxed at 19% (Small Profits Rate), profits of £250,000 or more at 25% (Main Rate), and profits between £50,000 and £250,000 receive Marginal Relief (an effective 26.5% marginal rate on profits in that band).',
+  },
+  {
+    question: 'How does the 3/200 Marginal Relief formula work?',
+    answer:
+      'Marginal Relief equals (3 ÷ 200) × (Upper Limit − Augmented Profits) × (Taxable Profit ÷ Augmented Profits), which is subtracted from 25% of taxable profit.',
+  },
+  {
+    question: 'What counts as an associated company?',
+    answer:
+      'Broadly, another company is associated if one company has control of the other, or both are under the control of the same person or group. Each associated company reduces the £50,000 and £250,000 limits by dividing by (1 + associated companies).',
+  },
+  {
+    question: 'What are Augmented Profits and exempt ABGH distributions?',
+    answer:
+      'Augmented Profits equal your Taxable Total Profits (TTP) plus exempt dividends/distributions received from non-51%-group companies (ABGH distributions). Those dividends are not taxed, but they push the company closer to the £50k/£250k thresholds.',
+  },
+];
+---
+
+<ToolLayout
+  tool={tool}
+  metaTitle={`UK Corporation Tax Calculator (FY ${TAX_YEAR} Marginal Relief) | ${SITE_NAME}`}
+  metaDescription="Calculate FY 2026/27 UK Corporation Tax with 19% small profits rate, 25% main rate, 3/200 Marginal Relief (26.5% band), associated companies, and short periods."
+  h1="UK Corporation Tax & Marginal Relief Calculator (2026/27)"
+  answerFirstSummary="For FY 2026/27, UK limited companies pay 19% Corporation Tax on augmented profits up to £50,000, 25% from £250,000 upwards, and receive Marginal Relief (3/200 fraction, 26.5% effective marginal rate) in between. Both thresholds divide by (1 + associated companies) and pro-rate for accounting periods shorter than 365 days."
+  formulaText="Tax = (Profit × 25%) − [(3 / 200) × (Upper Limit − Augmented Profits) × (Taxable Profit ÷ Augmented Profits)]"
+  ratesTable={ratesTable}
+  workedExampleTitle="Worked Example: £100,000 Taxable Profit (0 Associated Cos)"
+  workedExampleSteps={workedExampleSteps}
+  faqs={faqs}
+  guideAvailable={false}
+>
+  <CorpTaxCalc client:load />
+</ToolLayout>

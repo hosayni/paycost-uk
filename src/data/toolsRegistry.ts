@@ -397,7 +397,7 @@ export const TOOLS: ToolDefinition[] = [
       label: 'The Pensions Regulator: Earnings thresholds 2026/27',
       url: 'https://www.thepensionsregulator.gov.uk/en/employers/new-employers/im-an-employer-who-has-to-provide-a-pension/declare-your-compliance/ongoing-duties-for-employers/earnings-thresholds',
     },
-    status: 'coming-soon',
+    status: 'live',
   },
   {
     slug: 'statutory-sick-pay-calculator',
@@ -416,7 +416,7 @@ export const TOOLS: ToolDefinition[] = [
       label: 'GOV.UK: Statutory Sick Pay — manually calculate payments',
       url: 'https://www.gov.uk/guidance/statutory-sick-pay-manually-calculate-your-employees-payments',
     },
-    status: 'coming-soon',
+    status: 'live',
   },
   {
     slug: 'holiday-entitlement-calculator',
@@ -435,7 +435,7 @@ export const TOOLS: ToolDefinition[] = [
       label: 'GOV.UK: Holiday entitlement — calculate leave entitlement',
       url: 'https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement',
     },
-    status: 'coming-soon',
+    status: 'live',
   },
   {
     slug: 'redundancy-pay-calculator',
@@ -454,7 +454,7 @@ export const TOOLS: ToolDefinition[] = [
       label: 'GOV.UK: Redundancy — your rights and statutory pay',
       url: 'https://www.gov.uk/redundancy-your-rights/redundancy-pay',
     },
-    status: 'coming-soon',
+    status: 'live',
   },
   {
     slug: 'corporation-tax-calculator',
@@ -473,7 +473,7 @@ export const TOOLS: ToolDefinition[] = [
       label: 'GOV.UK: Rates and allowances — Corporation Tax',
       url: 'https://www.gov.uk/government/publications/rates-and-allowances-corporation-tax/rates-and-allowances-corporation-tax',
     },
-    status: 'coming-soon',
+    status: 'live',
   },
   {
     slug: 'vat-calculator-uk',
@@ -492,7 +492,7 @@ export const TOOLS: ToolDefinition[] = [
       label: 'GOV.UK: VAT Notice 700/1 registration thresholds',
       url: 'https://www.gov.uk/government/publications/vat-notice-7001-should-i-be-registered-for-vat/vat-notice-7001-supplement--2',
     },
-    status: 'coming-soon',
+    status: 'live',
   },
 ];
 

@@ -1,0 +1,79 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { EmployeeCostCalc } from '../components/calculators/EmployeeCostCalc';
+import { getToolBySlug } from '../data/toolsRegistry';
+import { SITE_NAME, TAX_YEAR } from '../data/siteConfig';
+import { UK_RATES_2026 } from '../data/ukRates2026';
+
+const tool = getToolBySlug('employee-cost-calculator')!;
+const { employerNi, pension } = UK_RATES_2026;
+
+const ratesTable = [
+  {
+    label: 'Employer NI (Class 1 Secondary)',
+    value: `${(employerNi.rate * 100).toFixed(0)}% above £${employerNi.secondaryThreshold.annual.toLocaleString('en-GB')}`,
+    note: 'Applies to Cat A; 0% up to £50,270 for Cat M/H/V',
+  },
+  {
+    label: 'Employer Pension Minimum (Auto-Enrolment)',
+    value: `${(pension.employerMinimumRate * 100).toFixed(0)}%`,
+    note: `On qualifying earnings (£${pension.qualifyingEarningsLowerAnnual.toLocaleString('en-GB')} – £${pension.qualifyingEarningsUpperAnnual.toLocaleString('en-GB')})`,
+  },
+  {
+    label: 'Auto-Enrolment Earnings Trigger',
+    value: `£${pension.autoEnrolmentTriggerAnnual.toLocaleString('en-GB')} / yr`,
+    note: 'Mandatory employer enrolment from age 22 to State Pension age',
+  },
+  {
+    label: 'Employment Allowance (2026/27)',
+    value: `Up to £${employerNi.employmentAllowance.maxAnnual.toLocaleString('en-GB')} / yr`,
+    note: 'Offsets total Class 1 Employer NI across eligible UK businesses',
+  },
+];
+
+const workedExampleSteps = [
+  'Start with a gross annual UK salary of £35,000.00 (Category A).',
+  'Add 15% Employer NI above the £5,000 Secondary Threshold: (£35,000 − £5,000) × 15% = £4,500.00.',
+  'Calculate 3% employer pension on qualifying earnings (£35,000 − £6,240 = £28,760): £28,760 × 3% = £862.80.',
+  'Sum salary + Employer NI + pension: £35,000.00 + £4,500.00 + £862.80 = £40,362.80/yr (£3,363.57/month, 1.15× salary).',
+];
+
+const faqs = [
+  {
+    question: 'What is the true cost of employing someone in the UK in 2026/27?',
+    answer:
+      'For a standard Category A employee earning £35,000, statutory on-costs add £4,500 Employer NI (15% over £5,000) plus £862.80 minimum workplace pension (3% on qualifying earnings), bringing the total annual cost to £40,362.80 (1.15× gross salary) before software, training, or benefits.',
+  },
+  {
+    question: 'Do UK employers pay 3% pension on the whole salary or qualifying earnings?',
+    answer:
+      'Under statutory automatic enrolment minimum rules, the 3% employer contribution only needs to be calculated on the qualifying earnings band between £6,240 and £50,270/year. However, many employers choose to pay 3%+ on full gross salary, which you can toggle in this calculator.',
+  },
+  {
+    question: 'How much can Employment Allowance reduce total staff costs?',
+    answer:
+      'Eligible employers can claim up to £10,500 per year off their total Class 1 Employer NI bill across the payroll, saving up to £10,500 across the business (single-director Ltd companies excluded).',
+  },
+  {
+    question: 'What hidden employment costs should SMEs budget for?',
+    answer:
+      'Beyond Employer NI and pension, SMEs typically budget £1,000–£2,500/year per hire for Employers’ Liability insurance (legally required), software licences, IT hardware, training, and statutory Day-1 Sick Pay cover.',
+  },
+];
+---
+
+<ToolLayout
+  tool={tool}
+  metaTitle={`Employee Cost Calculator UK (${TAX_YEAR} True Cost & 15% NI) | ${SITE_NAME}`}
+  metaDescription="Calculate the true total cost of hiring an employee in the UK for 2026/27: gross salary, 15% Employer NI over £5,000, 3% auto-enrolment pension, and custom on-costs."
+  h1="True Employee Cost Calculator (UK 2026/27)"
+  answerFirstSummary="In 2026/27, employing a UK staff member typically costs 1.13× to 1.20× their gross salary once statutory on-costs are added. Total Employer Cost equals Gross Salary + 15% Employer NI (above £5,000 for Cat A) + minimum 3% workplace pension on qualifying earnings (£6,240–£50,270) + optional benefits, software, and insurance."
+  formulaText="Total Cost = Gross Salary + Employer NI (15% > Threshold) + Employer Pension (3% min) + Annual On-Costs"
+  ratesTable={ratesTable}
+  workedExampleTitle="Worked Example: £35,000 UK Hire (Cat A, 3% Pension)"
+  workedExampleSteps={workedExampleSteps}
+  faqs={faqs}
+  guideAvailable={false}
+>
+  <EmployeeCostCalc client:load />
+</ToolLayout>

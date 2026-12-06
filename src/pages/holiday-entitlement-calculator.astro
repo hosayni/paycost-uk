@@ -1,0 +1,79 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { HolidayCalc } from '../components/calculators/HolidayCalc';
+import { getToolBySlug } from '../data/toolsRegistry';
+import { SITE_NAME, TAX_YEAR } from '../data/siteConfig';
+import { UK_RATES_2026 } from '../data/ukRates2026';
+
+const tool = getToolBySlug('holiday-entitlement-calculator')!;
+const { holiday } = UK_RATES_2026;
+
+const ratesTable = [
+  {
+    label: 'Statutory Annual Leave Minimum',
+    value: `${holiday.statutoryWeeks} weeks / yr`,
+    note: 'Applies to full-time and part-time employees with regular hours',
+  },
+  {
+    label: 'Statutory Maximum Cap (5+ Days/Wk)',
+    value: `${holiday.maxStatutoryDaysPerYear} days / yr`,
+    note: 'Workers working 5, 6, or 7 days/week are capped at 28 statutory days',
+  },
+  {
+    label: 'Irregular-Hours & Part-Year Accrual',
+    value: `${(holiday.irregularHoursAccrualRate * 100).toFixed(2)}%`,
+    note: '5.6 ÷ 46.4 weeks; rounded to nearest whole hour (0.5 rounds up)',
+  },
+  {
+    label: 'UK Bank Holidays (England & Wales)',
+    value: '8 days / yr',
+    note: 'May be included inside the 28-day statutory entitlement (9 Scotland, 10 NI)',
+  },
+];
+
+const workedExampleSteps = [
+  'Full-time 5-day worker: 5 days × 5.6 weeks = 28 days paid annual leave (including 8 bank holidays if contracted).',
+  'Part-time 3-day worker: 3 days × 5.6 weeks = 16.8 days paid annual leave.',
+  '6-day shift worker: 6 × 5.6 = 33.6 days raw, strictly capped at the 28-day statutory maximum.',
+  'Irregular-hours worker logging 100 hours in a pay period: 100 × 12.07% = 12.07 hours (rounded to 12 hours under GOV.UK rules).',
+];
+
+const faqs = [
+  {
+    question: 'Why is statutory holiday entitlement capped at 28 days for 6-day workers?',
+    answer:
+      'Under the UK Working Time Regulations, 5.6 weeks statutory annual leave is subject to an explicit maximum cap of 28 days per year. Staff working 6 or 7 days a week still receive 28 statutory days unless their contract is more generous.',
+  },
+  {
+    question: 'How does the 12.07% holiday accrual rule work?',
+    answer:
+      'For irregular-hours and part-year workers, leave accrues at 12.07% of hours worked in each pay period (5.6 weeks ÷ 46.4 remaining weeks). Under GOV.UK rules, decimals under 0.5 round down and 0.5 or above round up to the nearest hour.',
+  },
+  {
+    question: 'Are bank holidays on top of 28 days?',
+    answer:
+      'Not necessarily. UK employers can choose to include bank holidays inside the 28 days (for example, 20 days plus 8 bank holidays) or offer 28 days plus bank holidays as an enhanced contractual benefit.',
+  },
+  {
+    question: 'How is holiday calculated if someone starts or leaves mid-year?',
+    answer:
+      'Multiply full-year statutory entitlement by the fraction of the leave year worked: (Calendar Days Employed in Leave Year ÷ 365) × Full-Year Entitlement.',
+  },
+];
+---
+
+<ToolLayout
+  tool={tool}
+  metaTitle={`Holiday Entitlement Calculator UK (${TAX_YEAR} 5.6 Wks & 12.07%) | ${SITE_NAME}`}
+  metaDescription="Calculate UK statutory annual leave entitlement for full-time, part-time, 6-day shift workers (28-day cap), mid-year starters/leavers, and 12.07% irregular-hours workers."
+  h1="UK Holiday Entitlement Calculator (2026/27)"
+  answerFirstSummary="Almost all regular UK workers are legally entitled to 5.6 weeks of paid annual leave per year, capped at 28 days for 5+ days per week. Part-time workers receive 5.6 × their weekly days or hours, while irregular-hours and part-year workers accrue leave at 12.07% of hours worked in each pay period."
+  formulaText="Regular: min(28, Days/Wk × 5.6)  |  Irregular-Hours: Hours Worked × 12.07% (0.5 rounds up)"
+  ratesTable={ratesTable}
+  workedExampleTitle="Worked Examples: 5-Day, 3-Day, 6-Day & 12.07% Accrual"
+  workedExampleSteps={workedExampleSteps}
+  faqs={faqs}
+  guideAvailable={false}
+>
+  <HolidayCalc client:load />
+</ToolLayout>

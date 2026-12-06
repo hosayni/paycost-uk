@@ -1,0 +1,79 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { SspCalc } from '../components/calculators/SspCalc';
+import { getToolBySlug } from '../data/toolsRegistry';
+import { SITE_NAME, TAX_YEAR } from '../data/siteConfig';
+import { UK_RATES_2026 } from '../data/ukRates2026';
+
+const tool = getToolBySlug('statutory-sick-pay-calculator')!;
+const { ssp } = UK_RATES_2026;
+
+const ratesTable = [
+  {
+    label: 'Weekly SSP Maximum Cap (2026/27)',
+    value: `£${ssp.flatWeeklyRate.toFixed(2)} / wk`,
+    note: 'Or 80% of Average Weekly Earnings (AWE), whichever is lower',
+  },
+  {
+    label: 'Waiting Days (April 2026 Reform)',
+    value: `${ssp.waitingDays} days (Day 1)`,
+    note: 'Previous 3 unpaid waiting days abolished from 6 April 2026',
+  },
+  {
+    label: 'Lower Earnings Limit (LEL)',
+    value: 'Removed',
+    note: 'Low earners qualify on 80% AWE with no minimum weekly earnings floor',
+  },
+  {
+    label: '5-Day Qualifying Daily Rate (Max)',
+    value: '£24.65 / day',
+    note: `£${ssp.flatWeeklyRate.toFixed(2)} ÷ 5 qualifying days; max ${ssp.maxWeeks} weeks per PIW`,
+  },
+];
+
+const workedExampleSteps = [
+  'Standard earner example: AWE = £400/week, 5 qualifying days/week, 3 qualifying sick days.',
+  'Compare 80% of AWE (£320.00) with the £123.25 statutory cap -> £123.25/week applies.',
+  'Divide by 5 qualifying days: £123.25 ÷ 5 = £24.65/day. Payable from Day 1 (0 waiting days): 3 × £24.65 = £73.95.',
+  'Low earner example: AWE = £100/week for 5 sick days -> 80% of £100 = £80.00/week (£16.00/day) applies -> £80.00 total.',
+];
+
+const faqs = [
+  {
+    question: 'When did UK Statutory Sick Pay become payable from Day 1?',
+    answer:
+      'Under the Employment Rights Act 2025 reforms taking effect in April 2026, the three unpaid waiting days were abolished so SSP is payable from the very first qualifying day of sickness.',
+  },
+  {
+    question: 'How is SSP calculated for low earners now the Lower Earnings Limit is removed?',
+    answer:
+      'Employees whose 80% Average Weekly Earnings fall below £123.25/week now qualify for SSP at 80% of their AWE instead of receiving £0. For example, an employee earning £100/week receives £80.00/week SSP.',
+  },
+  {
+    question: 'What counts as a Qualifying Day for SSP?',
+    answer:
+      'Qualifying days are the days an employee normally works under their contract (usually Monday to Friday, i.e., 5 qualifying days per week). Daily SSP is the weekly SSP rate divided by the number of qualifying days in that week.',
+  },
+  {
+    question: 'What is the maximum period Statutory Sick Pay can be paid?',
+    answer:
+      'SSP can be paid for up to 28 weeks for a linked Period of Incapacity for Work (PIW).',
+  },
+];
+---
+
+<ToolLayout
+  tool={tool}
+  metaTitle={`Statutory Sick Pay (SSP) Calculator (${TAX_YEAR} Day-1 Rules) | ${SITE_NAME}`}
+  metaDescription="Calculate 2026/27 UK Statutory Sick Pay under the April 2026 Day-1 reform: 0 waiting days, no LEL, and weekly pay at the lower of £123.25 or 80% AWE."
+  h1="Statutory Sick Pay (SSP) Calculator (2026/27 Day-1 Rules)"
+  answerFirstSummary="From April 2026, UK Statutory Sick Pay (SSP) is payable from Day 1 of sickness with zero waiting days and no Lower Earnings Limit. Weekly SSP equals the lower of £123.25 or 80% of the employee's Average Weekly Earnings (AWE), divided by their weekly qualifying days (e.g. £24.65/day on a 5-day week)."
+  formulaText="Weekly SSP = min(£123.25, 0.80 × AWE)  |  Total SSP = (Weekly SSP ÷ Qualifying Days/Wk) × Payable Sick Days"
+  ratesTable={ratesTable}
+  workedExampleTitle="Worked Examples: Standard Earner (£73.95) & Low Earner (£80.00)"
+  workedExampleSteps={workedExampleSteps}
+  faqs={faqs}
+  guideAvailable={false}
+>
+  <SspCalc client:load />
+</ToolLayout>

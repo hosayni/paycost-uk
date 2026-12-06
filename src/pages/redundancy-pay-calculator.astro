@@ -1,0 +1,79 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import { RedundancyCalc } from '../components/calculators/RedundancyCalc';
+import { getToolBySlug } from '../data/toolsRegistry';
+import { SITE_NAME, TAX_YEAR } from '../data/siteConfig';
+import { UK_RATES_2026 } from '../data/ukRates2026';
+
+const tool = getToolBySlug('redundancy-pay-calculator')!;
+const { redundancy } = UK_RATES_2026;
+
+const ratesTable = [
+  {
+    label: 'Weekly Pay Statutory Cap (GB, 6 Apr 2026)',
+    value: `£${redundancy.weeklyPayCap} / wk`,
+    note: 'Applies to Great Britain (England, Scotland, Wales)',
+  },
+  {
+    label: 'Maximum Statutory Total Payout',
+    value: `£${redundancy.maxStatutoryTotal.toLocaleString('en-GB')}`,
+    note: `30 weeks (20 yrs × 1.5) × £${redundancy.weeklyPayCap}/wk`,
+  },
+  {
+    label: 'Age Band Multipliers (Per Full Year)',
+    value: '0.5w / 1.0w / 1.5w',
+    note: '<22: 0.5 week · 22–40: 1.0 week · 41+: 1.5 weeks (most recent 20 yrs)',
+  },
+  {
+    label: 'Eligibility & Tax-Free Threshold',
+    value: `${redundancy.minServiceYears} yrs min · £${redundancy.taxFreeThreshold.toLocaleString('en-GB')}`,
+    note: 'Minimum 2 full years service; statutory redundancy generally tax-free up to £30,000',
+  },
+];
+
+const workedExampleSteps = [
+  'Employee aged 45 with 10 full years’ continuous service earning £800/week.',
+  'Cap gross weekly pay at the 6 April 2026 Great Britain limit: £800 -> £751/week.',
+  'Count backwards across the 10 full years: 5 years aged 41–45 (5 × 1.5 = 7.5 weeks) + 5 years aged 36–40 (5 × 1.0 = 5.0 weeks) = 12.5 weeks total.',
+  'Multiply total weeks by capped weekly pay: 12.5 × £751 = £9,387.50 (100% tax-free under the £30,000 threshold).',
+];
+
+const faqs = [
+  {
+    question: 'What is the UK statutory redundancy weekly pay cap from 6 April 2026?',
+    answer:
+      'In Great Britain (England, Scotland, and Wales), the statutory cap on a week’s pay rose to £751/week on 6 April 2026, making the maximum possible statutory redundancy payout £22,530 (30 weeks × £751).',
+  },
+  {
+    question: 'How many years of service are required to get statutory redundancy pay?',
+    answer:
+      'An employee must have at least 2 full years of continuous employment with the employer to qualify for statutory redundancy pay. Service is capped at the most recent 20 complete years.',
+  },
+  {
+    question: 'Is statutory redundancy pay tax-free in the UK?',
+    answer:
+      'Yes. Statutory redundancy payments (and qualifying ex-gratia termination payments) are generally exempt from Income Tax and National Insurance up to £30,000. However, Payment in Lieu of Notice (PILON) and unused holiday pay are taxed normally.',
+  },
+  {
+    question: 'Does Northern Ireland use the same £751 weekly cap?',
+    answer:
+      'No. Northern Ireland sets its own statutory redundancy weekly cap separately from Great Britain.',
+  },
+];
+---
+
+<ToolLayout
+  tool={tool}
+  metaTitle={`Redundancy Pay Calculator UK (${TAX_YEAR} £751/wk Cap) | ${SITE_NAME}`}
+  metaDescription="Calculate Great Britain statutory redundancy pay from 6 April 2026 using the £751/week cap, 0.5/1.0/1.5 age multipliers, 20-year limit, and £22,530 maximum."
+  h1="Statutory Redundancy Pay Calculator (GB 2026/27)"
+  answerFirstSummary="From 6 April 2026 in Great Britain, statutory redundancy pay is capped at £751 per week across up to 20 complete years of service (minimum 2 full years required), with a maximum payout of £22,530. Each qualifying year earns 0.5 weeks' pay under age 22, 1.0 week aged 22–40, or 1.5 weeks aged 41+, and statutory payouts up to £30,000 are generally tax-free."
+  formulaText="Statutory Pay = Σ(Countable Years in Age Band × Band Multiplier) × min(Gross Weekly Pay, £751)"
+  ratesTable={ratesTable}
+  workedExampleTitle="Worked Example: Age 45, 10 Years Service, £800/wk"
+  workedExampleSteps={workedExampleSteps}
+  faqs={faqs}
+  guideAvailable={false}
+>
+  <RedundancyCalc client:load />
+</ToolLayout>
